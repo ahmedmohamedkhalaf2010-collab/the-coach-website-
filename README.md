@@ -1,9 +1,9 @@
-# the-coach-website-<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en" class="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>THE COACH </title>
+    <title>THE COACH — Mathematics Academy</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Inter & JetBrains Mono -->
@@ -730,6 +730,41 @@
         </div>
     </div>
 
+    <!-- ==================== FIREBASE REALTIME DATABASE BRIDGE ==================== -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getDatabase, ref, set, onValue } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
+
+        const firebaseConfig = {
+            databaseURL: "https://the-coach-2d97a-default-rtdb.firebaseio.com/"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const rtdb = getDatabase(app);
+        const academyRef = ref(rtdb, 'the_coach_academy');
+
+        let skipNextRemoteSync = false;
+
+        window.syncToFirebaseRealtime = function(payload) {
+            skipNextRemoteSync = true;
+            const sanitized = JSON.parse(JSON.stringify(payload || {}));
+            set(academyRef, sanitized).catch((err) => {
+                console.error("Firebase Realtime sync error:", err);
+            });
+        };
+
+        onValue(academyRef, (snapshot) => {
+            if (skipNextRemoteSync) {
+                skipNextRemoteSync = false;
+                return;
+            }
+            const remoteVal = snapshot.val();
+            if (remoteVal && typeof remoteVal === 'object' && typeof window.applyRemoteAcademyData === 'function') {
+                window.applyRemoteAcademyData(remoteVal);
+            }
+        });
+    </script>
+
     <!-- ==================== APPLICATION SCRIPT ==================== -->
     <script>
         const STORAGE_KEY = 'the_coach_math_academy_v2';
@@ -766,6 +801,29 @@
             issues: [] // { id, school, reporter, category, subject, details, status, createdAt }
         };
 
+        function normalizeAcademyPayload(parsed) {
+            const base = structuredClone(defaultData);
+            const merged = {
+                ...base,
+                ...(parsed || {}),
+                settings: { ...base.settings, ...((parsed && parsed.settings) || {}) }
+            };
+            const arrayKeys = [
+                'schools', 'users', 'live', 'recordings', 'documents',
+                'homework', 'submissions', 'quizzes', 'exams', 'examResults',
+                'performance', 'leaderboard', 'session', 'reports', 'issues'
+            ];
+            arrayKeys.forEach((k) => {
+                if (!Array.isArray(merged[k])) {
+                    merged[k] = merged[k] && typeof merged[k] === 'object' ? Object.values(merged[k]) : [];
+                }
+            });
+            if (!merged.pendingResets || typeof merged.pendingResets !== 'object') {
+                merged.pendingResets = {};
+            }
+            return merged;
+        }
+
         let db = loadData();
         let activeTab = 'dashboard';
         let currentModalType = null;
@@ -774,19 +832,31 @@
             try {
                 const raw = localStorage.getItem(STORAGE_KEY);
                 if (!raw) return structuredClone(defaultData);
-                const parsed = JSON.parse(raw);
-                return {
-                    ...structuredClone(defaultData),
-                    ...parsed,
-                    settings: { ...structuredClone(defaultData.settings), ...(parsed.settings || {}) }
-                };
+                return normalizeAcademyPayload(JSON.parse(raw));
             } catch (e) {
                 return structuredClone(defaultData);
             }
         }
 
+        window.applyRemoteAcademyData = function(remoteVal) {
+            const localSessionUser = db.currentUser;
+            db = normalizeAcademyPayload(remoteVal);
+            if (!db.currentUser && localSessionUser) {
+                db.currentUser = localSessionUser;
+            }
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+            } catch (_) {}
+            renderAll();
+        };
+
         function saveData() {
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+            } catch (_) {}
+            if (typeof window.syncToFirebaseRealtime === 'function') {
+                window.syncToFirebaseRealtime(db);
+            }
             renderAll();
         }
 
@@ -2095,7 +2165,7 @@
             reader.onload = function (evt) {
                 try {
                     const parsed = JSON.parse(evt.target.result);
-                    db = { ...structuredClone(defaultData), ...parsed };
+                    db = normalizeAcademyPayload(parsed);
                     recalculateAllExamGrades();
                     saveData();
                     showToast('Backup restored successfully!');
