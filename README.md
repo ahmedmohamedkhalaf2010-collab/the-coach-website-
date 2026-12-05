@@ -62,7 +62,6 @@
       font-family: inherit;
     }
 
-    /* Top Navigation Bar */
     .topbar {
       position: sticky;
       top: 0;
@@ -158,7 +157,6 @@
       border-radius: 7px;
     }
 
-    /* Auth Gate (Visible before login) */
     #auth-gate {
       min-height: calc(100vh - 63px);
       display: flex;
@@ -170,7 +168,7 @@
 
     .auth-card {
       width: 100%;
-      max-width: 440px;
+      max-width: 450px;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 16px;
@@ -292,7 +290,6 @@
       color: var(--warning);
     }
 
-    /* Protected Portal (Strictly hidden until authenticated & approved) */
     #portal-shell {
       display: none;
       max-width: 1180px;
@@ -492,13 +489,13 @@
     </div>
   </header>
 
-  <!-- STRICT ACCESS GATE: Only this screen is shown before authentication -->
+  <!-- STRICT ACCESS GATE -->
   <section id="auth-gate" aria-label="Authentication Gate">
     <div class="auth-card">
       <div class="auth-header">
         <div class="eyebrow">IGCSE & A-Level Portal</div>
         <h1>THE COACH</h1>
-        <p>Restricted access. Sign in with your registered account to continue.</p>
+        <p>Restricted access. Sign in with your registered Gmail account to continue.</p>
       </div>
 
       <div class="auth-tabs" role="tablist">
@@ -508,10 +505,10 @@
       </div>
 
       <!-- 1. Sign In Form -->
-      <form id="login-form">
+      <form id="login-form" novalidate>
         <div class="form-group">
-          <label for="login-email">Email Address</label>
-          <input id="login-email" class="form-control" type="email" placeholder="student@school.edu" required />
+          <label for="login-email">Gmail Address (@gmail.com)</label>
+          <input id="login-email" class="form-control" type="email" placeholder="student@gmail.com" required />
         </div>
         <div class="form-group">
           <label for="login-password">Password</label>
@@ -521,7 +518,7 @@
       </form>
 
       <!-- 2. Register Form -->
-      <form id="register-form" style="display: none;">
+      <form id="register-form" novalidate style="display: none;">
         <div class="form-group">
           <label for="reg-name">Full Name</label>
           <input id="reg-name" class="form-control" type="text" placeholder="Ahmed Mohamed" required />
@@ -533,27 +530,41 @@
         <div class="form-group">
           <label for="reg-grade">Grade / Track</label>
           <select id="reg-grade" class="form-control" required>
+            <option value="" selected disabled>Select Grade / Track</option>
             <option value="Grade 10 - IGCSE">Grade 10 - IGCSE</option>
             <option value="Grade 11 - IGCSE / AS">Grade 11 - IGCSE / AS</option>
             <option value="Grade 12 - A-Level">Grade 12 - A-Level</option>
           </select>
         </div>
         <div class="form-group">
-          <label for="reg-email">Email Address</label>
-          <input id="reg-email" class="form-control" type="email" placeholder="name@example.com" required />
+          <label for="reg-coach">Coach</label>
+          <select id="reg-coach" class="form-control" required>
+            <option value="" selected disabled>Select Coach</option>
+            <option value="Coach - IGCSE Math">Coach - IGCSE Math</option>
+            <option value="Coach - A-Level Math">Coach - A-Level Math</option>
+            <option value="Coach - Pure & Mechanics">Coach - Pure & Mechanics</option>
+          </select>
         </div>
         <div class="form-group">
-          <label for="reg-password">Create Password (min. 6 chars)</label>
-          <input id="reg-password" class="form-control" type="password" minlength="6" placeholder="Minimum 6 characters" required />
+          <label for="reg-email">Gmail Address (@gmail.com only)</label>
+          <input id="reg-email" class="form-control" type="email" placeholder="name@gmail.com" required />
+        </div>
+        <div class="form-group">
+          <label for="reg-password">Password</label>
+          <input id="reg-password" class="form-control" type="password" value="200867" required />
+        </div>
+        <div class="form-group">
+          <label for="reg-confirm-password">Confirm Password</label>
+          <input id="reg-confirm-password" class="form-control" type="password" placeholder="Re-enter password" required />
         </div>
         <button class="btn btn-gold auth-submit" type="submit">Request Account</button>
       </form>
 
       <!-- 3. Forgot Password Form -->
-      <form id="reset-form" style="display: none;">
+      <form id="reset-form" novalidate style="display: none;">
         <div class="form-group">
-          <label for="reset-email">Account Email Address</label>
-          <input id="reset-email" class="form-control" type="email" placeholder="Enter your registered email" required />
+          <label for="reset-email">Registered Gmail Address (@gmail.com)</label>
+          <input id="reset-email" class="form-control" type="email" placeholder="name@gmail.com" required />
         </div>
         <button class="btn btn-gold auth-submit" type="submit">Send Reset Link</button>
       </form>
@@ -562,7 +573,7 @@
     </div>
   </section>
 
-  <!-- PROTECTED PORTAL: Rendered & revealed ONLY after authenticated + approved -->
+  <!-- PROTECTED PORTAL -->
   <main id="portal-shell">
     <div class="welcome-banner">
       <div>
@@ -570,6 +581,7 @@
         <div class="welcome-meta">
           <span id="meta-email" class="pill muted"></span>
           <span id="meta-school" class="pill muted"></span>
+          <span id="meta-coach" class="pill muted"></span>
           <span id="meta-role" class="pill"></span>
         </div>
       </div>
@@ -649,7 +661,7 @@
         </div>
 
         <div class="card">
-          <h3 id="hw-form-heading">Submit Homework</h3>
+          <h3>Submit Homework</h3>
           <form id="submit-hw-form">
             <div class="form-group">
               <label for="hw-title">Assignment Title</label>
@@ -665,7 +677,7 @@
       </div>
     </section>
 
-    <!-- Admin Console (Visible only for approved admin/teacher users) -->
+    <!-- Admin Console -->
     <section id="admin-view" class="section-view">
       <div class="card">
         <h3>Student & User Approval Queue</h3>
@@ -694,7 +706,6 @@
       onValue
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
-    // 1. Replace with your actual Firebase config
     const firebaseConfig = {
       apiKey: "YOUR_API_KEY",
       authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
@@ -710,8 +721,9 @@
     const db = getDatabase(app);
 
     const ROOT_PATH = "the_coach_academy";
+    const DEFAULT_PASS = "200867";
+    const GMAIL_REGEX = /^[a-zA-Z0-9._%+-]+@gmail\.com$/i;
 
-    // DOM Elements
     const authGate = document.getElementById("auth-gate");
     const portalShell = document.getElementById("portal-shell");
     const logoutBtn = document.getElementById("logout-btn");
@@ -726,7 +738,6 @@
     let currentProfile = null;
     let portalListenersInitialized = false;
 
-    // Theme Handling (Dark / Light)
     function applyTheme(theme) {
       document.documentElement.setAttribute("data-theme", theme);
       localStorage.setItem("the_coach_theme", theme);
@@ -742,46 +753,10 @@
 
     function showFeedback(message, type = "error") {
       feedbackEl.textContent = message;
-      feedbackEl.className = `feedback ${type}`;
-    }
-
-    function clearFeedback() {
-      feedbackEl.textContent = "";
-      feedbackEl.className = "feedback";
-    }
-
-    // Auth Tabs Switching
-    authTabs.forEach((tab) => {
-      tab.addEventListener("click", () => {
-        clearFeedback();
-        authTabs.forEach((t) => t.classList.remove("active"));
-        tab.classList.add("active");
-
-        const target = tab.dataset.authTab;
-        loginForm.style.display = target === "login" ? "block" : "none";
-        registerForm.style.display = target === "register" ? "block" : "none";
-        resetForm.style.display = target === "reset" ? "block" : "none";
-      });
-    });
-
-    // Lock / Unlock Portal strictly
-    function lockPortal() {
-      currentProfile = null;
-      portalShell.style.display = "none";
-      logoutBtn.style.display = "none";
-      authGate.style.display = "flex";
-    }
-
-    function unlockPortal(profile, user) {
-      currentProfile = profile;
-      authGate.style.display = "none";
-      portalShell.style.display = "block";
-      logoutBtn.style.display = "inline-flex";
-      clearFeedback();
-
-      document.getElementById("welcome-title").textContent = `Welcome, ${profile.name || "Member"}`;
+      feedbackEl.className = `feedback ${type}`; }  function clearFeedback() { feedbackEl.textContent = ""; feedbackEl.className = "feedback"; }  function isValidGmail(email) { return GMAIL_REGEX.test(String(email \vert{}\vert{} "").trim()); }  authTabs.forEach((tab) => { tab.addEventListener("click", () => { clearFeedback(); authTabs.forEach((t) => t.classList.remove("active")); tab.classList.add("active");  const target = tab.dataset.authTab; loginForm.style.display = target === "login" ? "block" : "none"; registerForm.style.display = target === "register" ? "block" : "none"; resetForm.style.display = target === "reset" ? "block" : "none";  if (target === "register") { const passInput = document.getElementById("reg-password"); if (!passInput.value) passInput.value = DEFAULT_PASS; } }); });  function lockPortal() { currentProfile = null; portalShell.style.display = "none"; logoutBtn.style.display = "none"; authGate.style.display = "flex"; }  function unlockPortal(profile, user) { currentProfile = profile; authGate.style.display = "none"; portalShell.style.display = "block"; logoutBtn.style.display = "inline-flex"; clearFeedback();  document.getElementById("welcome-title").textContent = `Welcome, ${profile.name || "Member"}`;
       document.getElementById("meta-email").textContent = user.email;
       document.getElementById("meta-school").textContent = profile.school || "IGCSE / A-Level";
+      document.getElementById("meta-coach").textContent = profile.coach || "Coach";
       document.getElementById("meta-role").textContent = (profile.role || "student").toUpperCase();
 
       const isStaff = profile.role === "admin" || profile.role === "teacher";
@@ -795,7 +770,6 @@
       }
     }
 
-    // Monitor Auth State & Approval Status
     onAuthStateChanged(auth, async (user) => {
       if (!user) {
         lockPortal();
@@ -837,89 +811,62 @@
       e.preventDefault();
       clearFeedback();
 
-      const email = document.getElementById("login-email").value.trim();
+      const email = document.getElementById("login-email").value.trim().toLowerCase();
       const password = document.getElementById("login-password").value;
+
+      if (!email || !password) {
+        showFeedback("All fields are required. Please do not leave any field empty.", "error");
+        return;
+      }
+
+      if (!isValidGmail(email)) {
+        showFeedback("Only @gmail.com email addresses are allowed.", "error");
+        return;
+      }
 
       try {
         await signInWithEmailAndPassword(auth, email, password);
       } catch (err) {
-        showFeedback("Invalid email or password.", "error");
+        showFeedback("Invalid Gmail address or password.", "error");
       }
     });
 
-    // Register Account (Defaults to pending approval)
+    // Register Account with strict validations
     registerForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       clearFeedback();
 
       const name = document.getElementById("reg-name").value.trim();
       const school = document.getElementById("reg-school").value.trim();
-      const grade = document.getElementById("reg-grade").value;
-      const email = document.getElementById("reg-email").value.trim();
+      const grade = document.getElementById("reg-grade").value.trim();
+      const coach = document.getElementById("reg-coach").value.trim();
+      const email = document.getElementById("reg-email").value.trim().toLowerCase();
       const password = document.getElementById("reg-password").value;
+      const confirmPassword = document.getElementById("reg-confirm-password").value;
+
+      if (!name || !school || !grade || !coach || !email || !password || !confirmPassword) {
+        showFeedback("Please fill out every single field. No field can be left empty.", "error");
+        return;
+      }
+
+      if (!isValidGmail(email)) {
+        showFeedback("Email must be a valid @gmail.com address.", "error");
+        return;
+      }
+
+      if (password.length < 6) {
+        showFeedback("Password must be at least 6 characters long.", "error");
+        return;
+      }
+
+      if (password !== confirmPassword) {
+        showFeedback("Password and Confirm Password do not match.", "error");
+        return;
+      }
 
       try {
         const cred = await createUserWithEmailAndPassword(auth, email, password);
-        await set(ref(db, `${ROOT_PATH}/users/${cred.user.uid}`), {
-          uid: cred.user.uid,
-          name,
-          school,
-          grade,
-          email,
-          role: "student",
-          status: "pending",
-          createdAt: Date.now()
-        });
-
-        // Sign out immediately until admin approves
-        await signOut(auth);
-        registerForm.reset();
-        showFeedback("Account request submitted! Waiting for approval before portal access is granted.", "warning");
-      } catch (err) {
-        showFeedback(err.message || "Could not create account.", "error");
-      }
-    });
-
-    // Forgot Password
-    resetForm.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      clearFeedback();
-
-      const email = document.getElementById("reset-email").value.trim();
-      try {
-        await sendPasswordResetEmail(auth, email);
-        resetForm.reset();
-        showFeedback("Password reset link sent to your email. Check Inbox or Spam.", "success");
-      } catch (err) {
-        showFeedback("Could not send reset email. Make sure the email is registered.", "error");
-      }
-    });
-
-    // Sign Out
-    logoutBtn.addEventListener("click", async () => {
-      await signOut(auth);
-    });
-
-    // Portal Navigation
-    const navButtons = document.querySelectorAll(".nav-pill");
-    const sectionViews = document.querySelectorAll(".section-view");
-
-    navButtons.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        navButtons.forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-
-        const viewId = btn.dataset.view;
-        sectionViews.forEach((sec) => {
-          sec.classList.toggle("active", sec.id === viewId);
-        });
-      });
-    });
-
-    // Portal Data & Actions
-    function initPortalData(isStaff) {
-      // Lessons
-      const lessonsRef = ref(db, `${ROOT_PATH}/lessons`);
+        await set(ref(db, `${ROOT_PATH}/users/${cred.user.uid}`), { uid: cred.user.uid, name, school, grade, coach, email, role: "student", status: "pending", createdAt: Date.now() });  await signOut(auth); registerForm.reset(); document.getElementById("reg-password").value = DEFAULT_PASS; showFeedback("Account request submitted! Waiting for approval before portal access is granted.", "warning"); } catch (err) { showFeedback(err.message \vert{}\vert{} "Could not create account.", "error"); } });  // Forgot Password resetForm.addEventListener("submit", async (e) => { e.preventDefault(); clearFeedback();  const email = document.getElementById("reset-email").value.trim().toLowerCase();  if (!email) { showFeedback("Please enter your Gmail address. It cannot be empty.", "error"); return; }  if (!isValidGmail(email)) { showFeedback("Only @gmail.com email addresses are allowed.", "error"); return; }  try { await sendPasswordResetEmail(auth, email); resetForm.reset(); showFeedback("Password reset link sent to your Gmail. Check Inbox or Spam.", "success"); } catch (err) { showFeedback("Could not send reset email. Make sure the Gmail is registered.", "error"); } });  logoutBtn.addEventListener("click", async () => { await signOut(auth); });  const navButtons = document.querySelectorAll(".nav-pill"); const sectionViews = document.querySelectorAll(".section-view");  navButtons.forEach((btn) => { btn.addEventListener("click", () => { navButtons.forEach((b) => b.classList.remove("active")); btn.classList.add("active");  const viewId = btn.dataset.view; sectionViews.forEach((sec) => { sec.classList.toggle("active", sec.id === viewId); }); }); });  function initPortalData(isStaff) { const lessonsRef = ref(db, `${ROOT_PATH}/lessons`);
       onValue(lessonsRef, (snap) => {
         const listEl = document.getElementById("lessons-list");
         const data = snap.val();
@@ -933,173 +880,4 @@
             (item) => `
             <div class="item-box">
               <div class="item-top">
-                <div class="item-title">${escapeHtml(item.title)}</div>
-                <span class="pill">${escapeHtml(item.topic || "Lesson")}</span>
-              </div>
-              <div class="row-actions">
-                <a class="btn btn-gold btn-sm" href="${escapeAttr(item.url)}" target="_blank" rel="noopener noreferrer">Open Lesson</a>
-              </div>
-            </div>
-          `
-          )
-          .join("");
-      });
-
-      document.getElementById("add-lesson-form").addEventListener("submit", async (e) => {
-        e.preventDefault();
-        if (!isStaff) return;
-        const title = document.getElementById("lesson-title").value.trim();
-        const topic = document.getElementById("lesson-topic").value.trim();
-        const url = document.getElementById("lesson-url").value.trim();
-        await push(lessonsRef, { title, topic, url, createdAt: Date.now() });
-        e.target.reset();
-      });
-
-      // Live Sessions
-      const sessionsRef = ref(db, `${ROOT_PATH}/sessions`);
-      onValue(sessionsRef, (snap) => {
-        const listEl = document.getElementById("sessions-list");
-        const data = snap.val();
-        if (!data) {
-          listEl.innerHTML = `<div class="empty-state">No live sessions scheduled yet.</div>`;
-          return;
-        }
-        listEl.innerHTML = Object.values(data)
-          .map(
-            (item) => `
-            <div class="item-box">
-              <div class="item-top">
-                <div class="item-title">${escapeHtml(item.title)}</div>
-                <span class="pill muted">${escapeHtml(item.time.replace("T", " "))}</span>
-              </div>
-              <div class="row-actions">
-                <a class="btn btn-gold btn-sm" href="${escapeAttr(item.link)}" target="_blank" rel="noopener noreferrer">Join Session</a>
-              </div>
-            </div>
-          `
-          )
-          .join("");
-      });
-
-      document.getElementById("add-session-form").addEventListener("submit", async (e) => {
-        e.preventDefault();
-        if (!isStaff) return;
-        const title = document.getElementById("session-title").value.trim();
-        const time = document.getElementById("session-time").value;
-        const link = document.getElementById("session-link").value.trim();
-        await push(sessionsRef, { title, time, link, createdAt: Date.now() });
-        e.target.reset();
-      });
-
-      // Homework & Grading
-      const hwRef = ref(db, `${ROOT_PATH}/homework`);
-      onValue(hwRef, (snap) => {
-        const listEl = document.getElementById("homework-list");
-        const data = snap.val();
-        if (!data) {
-          listEl.innerHTML = `<div class="empty-state">No homework submissions yet.</div>`;
-          return;
-        }
-        const entries = Object.entries(data).reverse();
-        listEl.innerHTML = entries
-          .filter(([_, item]) => isStaff || item.studentUid === currentProfile?.uid)
-          .map(
-            ([id, item]) => `
-            <div class="item-box">
-              <div class="item-top">
-                <div class="item-title">${escapeHtml(item.title)}</div>
-                <span class="pill">${item.grade ? `Grade: ${escapeHtml(item.grade)}` : "Pending Grade"}</span>
-              </div>
-              <div class="item-sub">By: ${escapeHtml(item.studentName || item.studentEmail || "Student")}</div>
-              <p style="margin-top: 8px; font-size: 0.88rem;">${escapeHtml(item.notes)}</p>
-              ${
-                isStaff
-                  ? `
-                <div class="row-actions">
-                  <input class="form-control" style="max-width: 150px; padding: 6px 9px;" type="text" placeholder="Score / Grade" id="grade-input-${id}" value="${escapeAttr(item.grade || "")}" />
-                  <button class="btn btn-gold btn-sm" onclick="window.__saveGrade('${id}')">Save Grade</button>
-                </div>
-              `
-                  : ""
-              }
-            </div>
-          `
-          )
-          .join("") || `<div class="empty-state">You have not submitted homework yet.</div>`;
-      });
-
-      window.__saveGrade = async (hwId) => {
-        if (!isStaff) return;
-        const val = document.getElementById(`grade-input-${hwId}`).value.trim();
-        await update(ref(db, `${ROOT_PATH}/homework/${hwId}`), { grade: val });
-      };
-
-      document.getElementById("submit-hw-form").addEventListener("submit", async (e) => {
-        e.preventDefault();
-        const user = auth.currentUser;
-        if (!user) return;
-        const title = document.getElementById("hw-title").value.trim();
-        const notes = document.getElementById("hw-notes").value.trim();
-        await push(hwRef, {
-          title,
-          notes,
-          studentUid: user.uid,
-          studentName: currentProfile?.name || "",
-          studentEmail: user.email,
-          grade: "",
-          submittedAt: Date.now()
-        });
-        e.target.reset();
-      });
-
-      // Admin User Approval Queue
-      if (isStaff) {
-        const usersRef = ref(db, `${ROOT_PATH}/users`);
-        onValue(usersRef, (snap) => {
-          const listEl = document.getElementById("users-approval-list");
-          const data = snap.val();
-          if (!data) {
-            listEl.innerHTML = `<div class="empty-state">No registered users yet.</div>`;
-            return;
-          }
-          listEl.innerHTML = Object.values(data)
-            .map(
-              (u) => `
-              <div class="item-box">
-                <div class="item-top">
-                  <div>
-                    <div class="item-title">${escapeHtml(u.name || "Unnamed")} (${escapeHtml(u.role || "student")})</div>
-                    <div class="item-sub">${escapeHtml(u.email)} — ${escapeHtml(u.school || "")} (${escapeHtml(u.grade || "")})</div>
-                  </div>
-                  <span class="badge-status ${escapeAttr(u.status || "pending")}">${escapeHtml(u.status || "pending")}</span>
-                </div>
-                <div class="row-actions">
-                  <button class="btn btn-gold btn-sm" onclick="window.__setUserStatus('${u.uid}', 'approved')">Approve</button>
-                  <button class="btn btn-danger btn-sm" onclick="window.__setUserStatus('${u.uid}', 'rejected')">Reject</button>
-                </div>
-              </div>
-            `
-            )
-            .join("");
-        });
-
-        window.__setUserStatus = async (uid, status) => {
-          await update(ref(db, `${ROOT_PATH}/users/${uid}`), { status });
-        };
-      }
-    }
-
-    function escapeHtml(str) {
-      return String(str ?? "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
-    function escapeAttr(str) {
-      return escapeHtml(str).replace(/'/g, "&#39;");
-    }
-  </script>
-</body>
-</html>
+                <div class="item-title">${escapeHtml
