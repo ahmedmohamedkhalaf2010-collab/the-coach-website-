@@ -122,6 +122,7 @@
       font-weight: 600;
       cursor: pointer;
       transition: all 0.2s ease;
+      text-decoration: none;
     }
 
     .btn:hover {
@@ -145,12 +146,27 @@
       border-color: rgba(239, 68, 68, 0.35);
     }
 
+    .btn-danger:hover {
+      background: rgba(239, 68, 68, 0.12);
+    }
+
     .btn-sm {
       padding: 6px 11px;
       font-size: 0.8rem;
       border-radius: 7px;
     }
 
+    .link-btn {
+      background: none;
+      border: none;
+      color: var(--gold);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    /* Strict Login Gate */
     #auth-gate {
       min-height: calc(100vh - 63px);
       display: flex;
@@ -162,7 +178,7 @@
 
     .auth-card {
       width: 100%;
-      max-width: 450px;
+      max-width: 420px;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 16px;
@@ -175,7 +191,7 @@
     }
 
     .auth-header .eyebrow {
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       text-transform: uppercase;
       letter-spacing: 0.12em;
       color: var(--gold);
@@ -184,40 +200,13 @@
     }
 
     .auth-header h1 {
-      font-size: 1.55rem;
+      font-size: 1.5rem;
       margin-bottom: 4px;
     }
 
     .auth-header p {
       color: var(--muted);
       font-size: 0.88rem;
-    }
-
-    .auth-tabs {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-      background: var(--bg);
-      padding: 5px;
-      border-radius: 10px;
-      border: 1px solid var(--border-subtle);
-      margin-bottom: 20px;
-    }
-
-    .auth-tab {
-      padding: 8px 6px;
-      border: none;
-      border-radius: 7px;
-      background: transparent;
-      color: var(--muted);
-      font-size: 0.82rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .auth-tab.active {
-      background: var(--gold);
-      color: var(--gold-text);
     }
 
     .form-group {
@@ -247,11 +236,29 @@
       border-color: var(--gold);
     }
 
+    .row-actions-end {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: -4px;
+      margin-bottom: 14px;
+    }
+
     .auth-submit {
       width: 100%;
       padding: 11px;
-      margin-top: 6px;
       font-size: 0.94rem;
+    }
+
+    .auth-footer-switch {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.84rem;
+      color: var(--muted);
     }
 
     .feedback {
@@ -283,6 +290,7 @@
       color: var(--warning);
     }
 
+    /* Protected Portal (Strictly empty & hidden until authenticated + approved) */
     #portal-shell {
       display: none;
       max-width: 1180px;
@@ -446,9 +454,19 @@
       font-size: 0.88rem;
       padding: 12px 0;
     }
+
+    @media (max-width: 600px) {
+      .topbar {
+        padding: 12px 14px;
+      }
+      .auth-card {
+        padding: 20px;
+      }
+    }
   </style>
 </head>
 <body>
+  <!-- Top Bar -->
   <header class="topbar">
     <div class="brand">
       <div class="brand-badge">TC</div>
@@ -461,40 +479,45 @@
     </div>
   </header>
 
+  <!-- STRICT LOGIN GATE (Shown first, zero access to protected portal before sign-in) -->
   <section id="auth-gate" aria-label="Authentication Gate">
     <div class="auth-card">
       <div class="auth-header">
         <div class="eyebrow">IGCSE & A-Level Portal</div>
-        <h1>THE COACH</h1>
-        <p>Restricted access. Sign in with your registered Gmail account to continue.</p>
+        <h1 id="auth-title">Sign In</h1>
+        <p id="auth-subtitle">Sign in to access your account.</p>
       </div>
 
-      <div class="auth-tabs" role="tablist">
-        <button id="tab-login" class="auth-tab active" data-auth-tab="login" type="button">Sign In</button>
-        <button id="tab-register" class="auth-tab" data-auth-tab="register" type="button">Register</button>
-        <button id="tab-reset" class="auth-tab" data-auth-tab="reset" type="button">Forgot Password</button>
-      </div>
-
+      <!-- 1. Sign In Form -->
       <form id="login-form" novalidate>
         <div class="form-group">
-          <label for="login-email">Gmail Address (@gmail.com)</label>
-          <input id="login-email" class="form-control" type="email" placeholder="student@gmail.com" required />
+          <label for="login-email">Email</label>
+          <input id="login-email" class="form-control" type="email" placeholder="name@example.com" required />
         </div>
         <div class="form-group">
           <label for="login-password">Password</label>
           <input id="login-password" class="form-control" type="password" placeholder="Enter your password" required />
         </div>
-        <button class="btn btn-gold auth-submit" type="submit">Sign In</button>
+        <div class="row-actions-end">
+          <span></span>
+          <button type="button" id="to-reset-btn" class="link-btn">Forgot Password?</button>
+        </div>
+        <button class="btn btn-gold auth-submit" type="submit">Log In</button>
+        <div class="auth-footer-switch">
+          <span>New student?</span>
+          <button type="button" id="to-register-btn" class="link-btn">Create Account</button>
+        </div>
       </form>
 
+      <!-- 2. Register Form -->
       <form id="register-form" novalidate style="display: none;">
         <div class="form-group">
           <label for="reg-name">Full Name</label>
-          <input id="reg-name" class="form-control" type="text" placeholder="Ahmed Mohamed" required />
+          <input id="reg-name" class="form-control" type="text" placeholder="Enter full name" required />
         </div>
         <div class="form-group">
           <label for="reg-school">School Name</label>
-          <input id="reg-school" class="form-control" type="text" placeholder="Royal College International School" required />
+          <input id="reg-school" class="form-control" type="text" placeholder="Enter school name" required />
         </div>
         <div class="form-group">
           <label for="reg-grade">Grade / Track</label>
@@ -506,159 +529,62 @@
           </select>
         </div>
         <div class="form-group">
-          <label for="reg-coach">Coach</label>
-          <select id="reg-coach" class="form-control" required>
-            <option value="" selected disabled>Select Coach</option>
-            <option value="Coach - IGCSE Math">Coach - IGCSE Math</option>
-            <option value="Coach - A-Level Math">Coach - A-Level Math</option>
-            <option value="Coach - Pure & Mechanics">Coach - Pure & Mechanics</option>
-          </select>
+          <label for="reg-email">Email</label>
+          <input id="reg-email" class="form-control" type="email" placeholder="name@example.com" required />
         </div>
         <div class="form-group">
-          <label for="reg-email">Gmail Address (@gmail.com only)</label>
-          <input id="reg-email" class="form-control" type="email" placeholder="name@gmail.com" required />
-        </div>
-        <div class="form-group">
-          <label for="reg-password">Password</label>
-          <input id="reg-password" class="form-control" type="password" value="200867" required />
+          <label for="reg-password">Password (min. 6 chars)</label>
+          <input id="reg-password" class="form-control" type="password" minlength="6" placeholder="Minimum 6 characters" required />
         </div>
         <div class="form-group">
           <label for="reg-confirm-password">Confirm Password</label>
-          <input id="reg-confirm-password" class="form-control" type="password" placeholder="Re-enter password" required />
+          <input id="reg-confirm-password" class="form-control" type="password" minlength="6" placeholder="Re-enter password" required />
         </div>
         <button class="btn btn-gold auth-submit" type="submit">Request Account</button>
+        <div class="auth-footer-switch">
+          <span>Already registered?</span>
+          <button type="button" id="reg-to-login-btn" class="link-btn">Back to Sign In</button>
+        </div>
       </form>
 
+      <!-- 3. Forgot Password Form -->
       <form id="reset-form" novalidate style="display: none;">
         <div class="form-group">
-          <label for="reset-email">Registered Gmail Address (@gmail.com)</label>
-          <input id="reset-email" class="form-control" type="email" placeholder="name@gmail.com" required />
+          <label for="reset-email">Email</label>
+          <input id="reset-email" class="form-control" type="email" placeholder="Enter your registered email" required />
         </div>
         <button class="btn btn-gold auth-submit" type="submit">Send Reset Link</button>
+        <div class="auth-footer-switch">
+          <span>Remembered password?</span>
+          <button type="button" id="reset-to-login-btn" class="link-btn">Back to Sign In</button>
+        </div>
       </form>
 
       <div id="auth-feedback" class="feedback"></div>
     </div>
   </section>
 
-  <main id="portal-shell">
-    <div class="welcome-banner">
-      <div>
-        <h2 id="welcome-title">Welcome back</h2>
-        <div class="welcome-meta">
-          <span id="meta-email" class="pill muted"></span>
-          <span id="meta-school" class="pill muted"></span>
-          <span id="meta-coach" class="pill muted"></span>
-          <span id="meta-role" class="pill"></span>
-        </div>
-      </div>
-    </div>
+  <!-- PROTECTED PORTAL (Strictly wiped and hidden until authenticated + approved) -->
+  <main id="portal-shell"></main>
 
-    <nav class="nav-pills" id="portal-nav">
-      <button class="nav-pill active" data-view="lessons-view" type="button">Recorded Lessons</button>
-      <button class="nav-pill" data-view="sessions-view" type="button">Live Sessions</button>
-      <button class="nav-pill" data-view="homework-view" type="button">Homework & Grades</button>
-      <button class="nav-pill" id="admin-nav-btn" data-view="admin-view" type="button" style="display: none;">Admin Console</button>
-    </nav>
-
-    <section id="lessons-view" class="section-view active">
-      <div class="grid-2">
-        <div class="card">
-          <h3>Recorded Lessons</h3>
-          <div id="lessons-list" class="list-stack"></div>
-        </div>
-        <div class="card" id="add-lesson-card" style="display: none;">
-          <h3>Publish Recorded Lesson</h3>
-          <form id="add-lesson-form">
-            <div class="form-group">
-              <label for="lesson-title">Lesson Title</label>
-              <input id="lesson-title" class="form-control" type="text" placeholder="Differentiation — Chain Rule" required />
-            </div>
-            <div class="form-group">
-              <label for="lesson-topic">Topic / Syllabus</label>
-              <input id="lesson-topic" class="form-control" type="text" placeholder="A-Level Pure Math 3" required />
-            </div>
-            <div class="form-group">
-              <label for="lesson-url">Video / Resource Link</label>
-              <input id="lesson-url" class="form-control" type="url" placeholder="https://..." required />
-            </div>
-            <button class="btn btn-gold" type="submit">Add Lesson</button>
-          </form>
-        </div>
-      </div>
-    </section>
-
-    <section id="sessions-view" class="section-view">
-      <div class="grid-2">
-        <div class="card">
-          <h3>Upcoming Live Sessions</h3>
-          <div id="sessions-list" class="list-stack"></div>
-        </div>
-        <div class="card" id="add-session-card" style="display: none;">
-          <h3>Schedule Live Session</h3>
-          <form id="add-session-form">
-            <div class="form-group">
-              <label for="session-title">Session Title</label>
-              <input id="session-title" class="form-control" type="text" placeholder="Past Paper Revision — Mechanics" required />
-            </div>
-            <div class="form-group">
-              <label for="session-time">Date & Time</label>
-              <input id="session-time" class="form-control" type="datetime-local" required />
-            </div>
-            <div class="form-group">
-              <label for="session-link">Meeting Link</label>
-              <input id="session-link" class="form-control" type="url" placeholder="https://meet.google.com/..." required />
-            </div>
-            <button class="btn btn-gold" type="submit">Schedule Session</button>
-          </form>
-        </div>
-      </div>
-    </section>
-
-    <section id="homework-view" class="section-view">
-      <div class="grid-2">
-        <div class="card">
-          <h3>Assignments & Submissions</h3>
-          <div id="homework-list" class="list-stack"></div>
-        </div>
-        <div class="card">
-          <h3>Submit Homework</h3>
-          <form id="submit-hw-form">
-            <div class="form-group">
-              <label for="hw-title">Assignment Title</label>
-              <input id="hw-title" class="form-control" type="text" placeholder="Integration Worksheet 04" required />
-            </div>
-            <div class="form-group">
-              <label for="hw-notes">Answer / Drive or Link Notes</label>
-              <textarea id="hw-notes" class="form-control" rows="3" placeholder="Paste your solution summary or link..." required></textarea>
-            </div>
-            <button class="btn btn-gold" type="submit">Submit Homework</button>
-          </form>
-        </div>
-      </div>
-    </section>
-
-    <section id="admin-view" class="section-view">
-      <div class="card">
-        <h3>Student & User Approval Queue</h3>
-        <div id="users-approval-list" class="list-stack"></div>
-      </div>
-    </section>
-  </main>
-
-  <!-- Immediate UI & Validation Script (No external dependencies) -->
+  <!-- Immediate Theme, Mode Switch & Validation Script -->
   <script>
     (function () {
-      const DEFAULT_PASS = "200867";
-      const GMAIL_REGEX = /^[a-zA-Z0-9._%+-]+@gmail\.com$/i;
-
       const themeBtn = document.getElementById("theme-toggle-btn");
       const feedbackEl = document.getElementById("auth-feedback");
-      const tabs = Array.from(document.querySelectorAll(".auth-tab"));
+      const authTitle = document.getElementById("auth-title");
+      const authSubtitle = document.getElementById("auth-subtitle");
+
       const forms = {
         login: document.getElementById("login-form"),
         register: document.getElementById("register-form"),
         reset: document.getElementById("reset-form")
+      };
+
+      const headers = {
+        login: { title: "Sign In", subtitle: "Sign in to access your account." },
+        register: { title: "Create Account", subtitle: "Submit your details for account approval." },
+        reset: { title: "Forgot Password", subtitle: "Enter your email to receive a password reset link." }
       };
 
       function applyTheme(theme) {
@@ -686,76 +612,33 @@
         feedbackEl.className = "feedback";
       };
 
-      function switchAuthTab(target) {
+      window.__switchAuthMode = function (mode) {
         window.__clearAuthFeedback();
-        tabs.forEach(function (t) {
-          t.classList.toggle("active", t.getAttribute("data-auth-tab") === target);
+        Object.keys(forms).forEach(function (k) {
+          forms[k].style.display = k === mode ? "block" : "none";
         });
-        Object.keys(forms).forEach(function (key) {
-          forms[key].style.display = key === target ? "block" : "none";
-        });
-        if (target === "register") {
-          const passInput = document.getElementById("reg-password");
-          if (passInput && !passInput.value) passInput.value = DEFAULT_PASS;
+        if (headers[mode]) {
+          authTitle.textContent = headers[mode].title;
+          authSubtitle.textContent = headers[mode].subtitle;
         }
-      }
+      };
 
-      tabs.forEach(function (tab) {
-        tab.addEventListener("click", function () {
-          switchAuthTab(tab.getAttribute("data-auth-tab"));
-        });
+      document.getElementById("to-reset-btn").addEventListener("click", function () {
+        window.__switchAuthMode("reset");
       });
-
-      window.__validateLogin = function (email, password) {
-        if (!email || !password) {
-          return "All fields are required. Please do not leave any field empty.";
-        }
-        if (!GMAIL_REGEX.test(email)) {
-          return "Only @gmail.com email addresses are allowed.";
-        }
-        return null;
-      };
-
-      window.__validateRegister = function (data) {
-        if (!data.name || !data.school || !data.grade || !data.coach || !data.email || !data.password || !data.confirmPassword) {
-          return "Please fill out every single field. No field can be left empty.";
-        }
-        if (!GMAIL_REGEX.test(data.email)) {
-          return "Email must be a valid @gmail.com address.";
-        }
-        if (data.password.length < 6) {
-          return "Password must be at least 6 characters long.";
-        }
-        if (data.password !== data.confirmPassword) {
-          return "Password and Confirm Password do not match.";
-        }
-        return null;
-      };
-
-      window.__validateReset = function (email) {
-        if (!email) {
-          return "Please enter your Gmail address. It cannot be empty.";
-        }
-        if (!GMAIL_REGEX.test(email)) {
-          return "Only @gmail.com email addresses are allowed.";
-        }
-        return null;
-      };
-
-      document.querySelectorAll(".nav-pill").forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          document.querySelectorAll(".nav-pill").forEach(function (b) { b.classList.remove("active"); });
-          btn.classList.add("active");
-          const viewId = btn.getAttribute("data-view");
-          document.querySelectorAll(".section-view").forEach(function (sec) {
-            sec.classList.toggle("active", sec.id === viewId);
-          });
-        });
+      document.getElementById("to-register-btn").addEventListener("click", function () {
+        window.__switchAuthMode("register");
+      });
+      document.getElementById("reg-to-login-btn").addEventListener("click", function () {
+        window.__switchAuthMode("login");
+      });
+      document.getElementById("reset-to-login-btn").addEventListener("click", function () {
+        window.__switchAuthMode("login");
       });
     })();
   </script>
 
-  <!-- Firebase Module -->
+  <!-- Firebase Auth & Realtime Database Logic -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import {
@@ -791,49 +674,171 @@
     const db = getDatabase(app);
 
     const ROOT_PATH = "the_coach_academy";
-    const DEFAULT_PASS = "200867";
 
     const authGate = document.getElementById("auth-gate");
     const portalShell = document.getElementById("portal-shell");
     const logoutBtn = document.getElementById("logout-btn");
 
     let currentProfile = null;
-    let portalListenersInitialized = false;
+    let activeUnsubscribers = [];
 
-    function lockPortal() {
+    function cleanupPortalListeners() {
+      activeUnsubscribers.forEach((unsub) => {
+        if (typeof unsub === "function") unsub();
+      });
+      activeUnsubscribers = [];
+    }
+
+    function lockPortalStrictly() {
+      cleanupPortalListeners();
       currentProfile = null;
+      portalShell.innerHTML = "";
       portalShell.style.display = "none";
       logoutBtn.style.display = "none";
       authGate.style.display = "flex";
     }
 
+    function renderPortalMarkup(profile, user, isStaff) {
+      portalShell.innerHTML = `
+        <div class="welcome-banner">
+          <div>
+            <h2>Welcome, ${escapeHtml(profile.name || "Member")}</h2>
+            <div class="welcome-meta">
+              <span class="pill muted">${escapeHtml(user.email)}</span>
+              <span class="pill muted">${escapeHtml(profile.school || "IGCSE / A-Level")}</span>
+              <span class="pill muted">${escapeHtml(profile.grade || "")}</span>
+              <span class="pill">${escapeHtml((profile.role || "student").toUpperCase())}</span>
+            </div>
+          </div>
+        </div>
+
+        <nav class="nav-pills" id="portal-nav">
+          <button class="nav-pill active" data-view="lessons-view" type="button">Recorded Lessons</button>
+          <button class="nav-pill" data-view="sessions-view" type="button">Live Sessions</button>
+          <button class="nav-pill" data-view="homework-view" type="button">Homework & Grades</button>
+          ${isStaff ? `<button class="nav-pill" data-view="admin-view" type="button">Admin Console</button>` : ""}
+        </nav>
+
+        <section id="lessons-view" class="section-view active">
+          <div class="grid-2">
+            <div class="card">
+              <h3>Recorded Lessons</h3>
+              <div id="lessons-list" class="list-stack"></div>
+            </div>
+            ${isStaff ? `
+              <div class="card">
+                <h3>Publish Recorded Lesson</h3>
+                <form id="add-lesson-form">
+                  <div class="form-group">
+                    <label for="lesson-title">Lesson Title</label>
+                    <input id="lesson-title" class="form-control" type="text" placeholder="Differentiation — Chain Rule" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="lesson-topic">Topic / Syllabus</label>
+                    <input id="lesson-topic" class="form-control" type="text" placeholder="A-Level Pure Math 3" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="lesson-url">Video / Resource Link</label>
+                    <input id="lesson-url" class="form-control" type="url" placeholder="https://..." required />
+                  </div>
+                  <button class="btn btn-gold" type="submit">Add Lesson</button>
+                </form>
+              </div>
+            ` : ""}
+          </div>
+        </section>
+
+        <section id="sessions-view" class="section-view">
+          <div class="grid-2">
+            <div class="card">
+              <h3>Upcoming Live Sessions</h3>
+              <div id="sessions-list" class="list-stack"></div>
+            </div>
+            ${isStaff ? `
+              <div class="card">
+                <h3>Schedule Live Session</h3>
+                <form id="add-session-form">
+                  <div class="form-group">
+                    <label for="session-title">Session Title</label>
+                    <input id="session-title" class="form-control" type="text" placeholder="Past Paper Revision — Mechanics" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="session-time">Date & Time</label>
+                    <input id="session-time" class="form-control" type="datetime-local" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="session-link">Meeting Link</label>
+                    <input id="session-link" class="form-control" type="url" placeholder="https://meet.google.com/..." required />
+                  </div>
+                  <button class="btn btn-gold" type="submit">Schedule Session</button>
+                </form>
+              </div>
+            ` : ""}
+          </div>
+        </section>
+
+        <section id="homework-view" class="section-view">
+          <div class="grid-2">
+            <div class="card">
+              <h3>Assignments & Submissions</h3>
+              <div id="homework-list" class="list-stack"></div>
+            </div>
+            <div class="card">
+              <h3>Submit Homework</h3>
+              <form id="submit-hw-form">
+                <div class="form-group">
+                  <label for="hw-title">Assignment Title</label>
+                  <input id="hw-title" class="form-control" type="text" placeholder="Integration Worksheet 04" required />
+                </div>
+                <div class="form-group">
+                  <label for="hw-notes">Answer / Drive or Link Notes</label>
+                  <textarea id="hw-notes" class="form-control" rows="3" placeholder="Paste your solution summary or link..." required></textarea>
+                </div>
+                <button class="btn btn-gold" type="submit">Submit Homework</button>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        ${isStaff ? `
+          <section id="admin-view" class="section-view">
+            <div class="card">
+              <h3>Student & User Approval Queue</h3>
+              <div id="users-approval-list" class="list-stack"></div>
+            </div>
+          </section>
+        ` : ""}
+      `;
+
+      portalShell.querySelectorAll(".nav-pill").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          portalShell.querySelectorAll(".nav-pill").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          const viewId = btn.getAttribute("data-view");
+          portalShell.querySelectorAll(".section-view").forEach((sec) => {
+            sec.classList.toggle("active", sec.id === viewId);
+          });
+        });
+      });
+    }
+
     function unlockPortal(profile, user) {
+      cleanupPortalListeners();
       currentProfile = profile;
+      const isStaff = profile.role === "admin" || profile.role === "teacher";
+
       authGate.style.display = "none";
-      portalShell.style.display = "block";
       logoutBtn.style.display = "inline-flex";
+      portalShell.style.display = "block";
       window.__clearAuthFeedback();
 
-      document.getElementById("welcome-title").textContent = `Welcome, ${profile.name || "Member"}`;
-      document.getElementById("meta-email").textContent = user.email;
-      document.getElementById("meta-school").textContent = profile.school || "IGCSE / A-Level";
-      document.getElementById("meta-coach").textContent = profile.coach || "Coach";
-      document.getElementById("meta-role").textContent = (profile.role || "student").toUpperCase();
-
-      const isStaff = profile.role === "admin" || profile.role === "teacher";
-      document.getElementById("admin-nav-btn").style.display = isStaff ? "inline-flex" : "none";
-      document.getElementById("add-lesson-card").style.display = isStaff ? "block" : "none";
-      document.getElementById("add-session-card").style.display = isStaff ? "block" : "none";
-
-      if (!portalListenersInitialized) {
-        initPortalData(isStaff);
-        portalListenersInitialized = true;
-      }
+      renderPortalMarkup(profile, user, isStaff);
+      bindPortalData(isStaff, user);
     }
 
     onAuthStateChanged(auth, async (user) => {
       if (!user) {
-        lockPortal();
+        lockPortalStrictly();
         return;
       }
 
@@ -841,79 +846,85 @@
         const snap = await get(ref(db, `${ROOT_PATH}/users/${user.uid}`));
         if (!snap.exists()) {
           await signOut(auth);
-          lockPortal();
-          window.__showAuthFeedback("No profile found for this account. Please register first.", "error");
+          lockPortalStrictly();
+          window.__showAuthFeedback("No profile found for this account. Please create an account first.", "error");
           return;
         }
 
         const profile = snap.val();
         if (profile.status !== "approved") {
           await signOut(auth);
-          lockPortal();
+          lockPortalStrictly();
           window.__showAuthFeedback(
-            `Your account status is currently "${profile.status || "pending"}". Access is locked until approved.`,
+            `Your account is currently "${profile.status || "pending"}". Access remains locked until approved.`,
             "warning"
           );
           return;
         }
 
         unlockPortal(profile, user);
-      } catch (err) {
+      } catch (_) {
         await signOut(auth);
-        lockPortal();
-        window.__showAuthFeedback("Unable to verify account access right now.", "error");
+        lockPortalStrictly();
+        window.__showAuthFeedback("Could not verify account permissions.", "error");
       }
     });
 
+    // Sign In
     document.getElementById("login-form").addEventListener("submit", async (e) => {
       e.preventDefault();
       window.__clearAuthFeedback();
 
-      const email = document.getElementById("login-email").value.trim().toLowerCase();
+      const email = document.getElementById("login-email").value.trim();
       const password = document.getElementById("login-password").value;
 
-      const errMsg = window.__validateLogin(email, password);
-      if (errMsg) {
-        window.__showAuthFeedback(errMsg, "error");
+      if (!email || !password) {
+        window.__showAuthFeedback("Please enter both email and password.", "error");
         return;
       }
 
       try {
         await signInWithEmailAndPassword(auth, email, password);
-      } catch (err) {
-        window.__showAuthFeedback("Invalid Gmail address or password.", "error");
+      } catch (_) {
+        window.__showAuthFeedback("Invalid email or password.", "error");
       }
     });
 
+    // Register
     document.getElementById("register-form").addEventListener("submit", async (e) => {
       e.preventDefault();
       window.__clearAuthFeedback();
 
-      const data = {
-        name: document.getElementById("reg-name").value.trim(),
-        school: document.getElementById("reg-school").value.trim(),
-        grade: document.getElementById("reg-grade").value.trim(),
-        coach: document.getElementById("reg-coach").value.trim(),
-        email: document.getElementById("reg-email").value.trim().toLowerCase(),
-        password: document.getElementById("reg-password").value,
-        confirmPassword: document.getElementById("reg-confirm-password").value
-      };
+      const name = document.getElementById("reg-name").value.trim();
+      const school = document.getElementById("reg-school").value.trim();
+      const grade = document.getElementById("reg-grade").value;
+      const email = document.getElementById("reg-email").value.trim();
+      const password = document.getElementById("reg-password").value;
+      const confirmPassword = document.getElementById("reg-confirm-password").value;
 
-      const errMsg = window.__validateRegister(data);
-      if (errMsg) {
-        window.__showAuthFeedback(errMsg, "error");
+      if (!name || !school || !grade || !email || !password || !confirmPassword) {
+        window.__showAuthFeedback("Please fill out all fields.", "error");
+        return;
+      }
+
+      if (password.length < 6) {
+        window.__showAuthFeedback("Password must be at least 6 characters.", "error");
+        return;
+      }
+
+      if (password !== confirmPassword) {
+        window.__showAuthFeedback("Passwords do not match.", "error");
         return;
       }
 
       try {
-        const cred = await createUserWithEmailAndPassword(auth, data.email, data.password);
+        const cred = await createUserWithEmailAndPassword(auth, email, password);
         await set(ref(db, `${ROOT_PATH}/users/${cred.user.uid}`), {
           uid: cred.user.uid,
-          name: data.name,
-          school: data.school,
-          grade: data.grade,
-          coach: data.coach,
-          email: data.email,
+          name,
+          school,
+          grade,
+          email,
           role: "student",
           status: "pending",
           createdAt: Date.now()
@@ -921,41 +932,44 @@
 
         await signOut(auth);
         e.target.reset();
-        document.getElementById("reg-password").value = DEFAULT_PASS;
-        window.__showAuthFeedback("Account request submitted! Waiting for approval before portal access is granted.", "warning");
+        window.__switchAuthMode("login");
+        window.__showAuthFeedback("Account request submitted. Wait for approval before signing in.", "warning");
       } catch (err) {
-        window.__showAuthFeedback(err.message || "Could not create account.", "error");
+        window.__showAuthFeedback(err.message || "Could not register account.", "error");
       }
     });
 
+    // Forgot Password
     document.getElementById("reset-form").addEventListener("submit", async (e) => {
       e.preventDefault();
       window.__clearAuthFeedback();
 
-      const email = document.getElementById("reset-email").value.trim().toLowerCase();
-      const errMsg = window.__validateReset(email);
-      if (errMsg) {
-        window.__showAuthFeedback(errMsg, "error");
+      const email = document.getElementById("reset-email").value.trim();
+      if (!email) {
+        window.__showAuthFeedback("Please enter your email address.", "error");
         return;
       }
 
       try {
         await sendPasswordResetEmail(auth, email);
         e.target.reset();
-        window.__showAuthFeedback("Password reset link sent to your Gmail. Check Inbox or Spam.", "success");
-      } catch (err) {
-        window.__showAuthFeedback("Could not send reset email. Make sure the Gmail is registered.", "error");
+        window.__showAuthFeedback("Password reset link sent. Check your inbox or spam.", "success");
+      } catch (_) {
+        window.__showAuthFeedback("Could not send reset email.", "error");
       }
     });
 
+    // Sign Out
     logoutBtn.addEventListener("click", async () => {
       await signOut(auth);
     });
 
-    function initPortalData(isStaff) {
+    function bindPortalData(isStaff, user) {
+      // Lessons
       const lessonsRef = ref(db, `${ROOT_PATH}/lessons`);
-      onValue(lessonsRef, (snap) => {
+      const unsubLessons = onValue(lessonsRef, (snap) => {
         const listEl = document.getElementById("lessons-list");
+        if (!listEl) return;
         const data = snap.val();
         if (!data) {
           listEl.innerHTML = `<div class="empty-state">No recorded lessons added yet.</div>`;
@@ -976,21 +990,25 @@
           `)
           .join("");
       });
+      activeUnsubscribers.push(unsubLessons);
 
-      document.getElementById("add-lesson-form").addEventListener("submit", async (e) => {
-        e.preventDefault();
-        if (!isStaff) return;
-        const title = document.getElementById("lesson-title").value.trim();
-        const topic = document.getElementById("lesson-topic").value.trim();
-        const url = document.getElementById("lesson-url").value.trim();
-        if (!title || !topic || !url) return;
-        await push(lessonsRef, { title, topic, url, createdAt: Date.now() });
-        e.target.reset();
-      });
+      const addLessonForm = document.getElementById("add-lesson-form");
+      if (addLessonForm && isStaff) {
+        addLessonForm.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const title = document.getElementById("lesson-title").value.trim();
+          const topic = document.getElementById("lesson-topic").value.trim();
+          const url = document.getElementById("lesson-url").value.trim();
+          await push(lessonsRef, { title, topic, url, createdAt: Date.now() });
+          e.target.reset();
+        });
+      }
 
+      // Sessions
       const sessionsRef = ref(db, `${ROOT_PATH}/sessions`);
-      onValue(sessionsRef, (snap) => {
+      const unsubSessions = onValue(sessionsRef, (snap) => {
         const listEl = document.getElementById("sessions-list");
+        if (!listEl) return;
         const data = snap.val();
         if (!data) {
           listEl.innerHTML = `<div class="empty-state">No live sessions scheduled yet.</div>`;
@@ -1010,28 +1028,32 @@
           `)
           .join("");
       });
+      activeUnsubscribers.push(unsubSessions);
 
-      document.getElementById("add-session-form").addEventListener("submit", async (e) => {
-        e.preventDefault();
-        if (!isStaff) return;
-        const title = document.getElementById("session-title").value.trim();
-        const time = document.getElementById("session-time").value;
-        const link = document.getElementById("session-link").value.trim();
-        if (!title || !time || !link) return;
-        await push(sessionsRef, { title, time, link, createdAt: Date.now() });
-        e.target.reset();
-      });
+      const addSessionForm = document.getElementById("add-session-form");
+      if (addSessionForm && isStaff) {
+        addSessionForm.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const title = document.getElementById("session-title").value.trim();
+          const time = document.getElementById("session-time").value;
+          const link = document.getElementById("session-link").value.trim();
+          await push(sessionsRef, { title, time, link, createdAt: Date.now() });
+          e.target.reset();
+        });
+      }
 
+      // Homework
       const hwRef = ref(db, `${ROOT_PATH}/homework`);
-      onValue(hwRef, (snap) => {
+      const unsubHw = onValue(hwRef, (snap) => {
         const listEl = document.getElementById("homework-list");
+        if (!listEl) return;
         const data = snap.val();
         if (!data) {
           listEl.innerHTML = `<div class="empty-state">No homework submissions yet.</div>`;
           return;
         }
-        const entries = Object.entries(data).reverse();
-        listEl.innerHTML = entries
+        const rows = Object.entries(data)
+          .reverse()
           .filter(([_, item]) => isStaff || item.studentUid === currentProfile?.uid)
           .map(([id, item]) => `
             <div class="item-box">
@@ -1044,27 +1066,29 @@
               ${isStaff ? `
                 <div class="row-actions">
                   <input class="form-control" style="max-width: 150px; padding: 6px 9px;" type="text" placeholder="Score / Grade" id="grade-input-${id}" value="${escapeAttr(item.grade || "")}" />
-                  <button class="btn btn-gold btn-sm" onclick="window.__saveGrade('${id}')">Save Grade</button>
+                  <button class="btn btn-gold btn-sm" data-save-grade="${id}" type="button">Save Grade</button>
                 </div>
               ` : ""}
             </div>
           `)
-          .join("") || `<div class="empty-state">You have not submitted homework yet.</div>`;
-      });
+          .join("");
 
-      window.__saveGrade = async (hwId) => {
-        if (!isStaff) return;
-        const val = document.getElementById(`grade-input-${hwId}`).value.trim();
-        await update(ref(db, `${ROOT_PATH}/homework/${hwId}`), { grade: val });
-      };
+        listEl.innerHTML = rows || `<div class="empty-state">You have not submitted homework yet.</div>`;
+
+        listEl.querySelectorAll("[data-save-grade]").forEach((btn) => {
+          btn.addEventListener("click", async () => {
+            const hwId = btn.getAttribute("data-save-grade");
+            const val = document.getElementById(`grade-input-${hwId}`).value.trim();
+            await update(ref(db, `${ROOT_PATH}/homework/${hwId}`), { grade: val });
+          });
+        });
+      });
+      activeUnsubscribers.push(unsubHw);
 
       document.getElementById("submit-hw-form").addEventListener("submit", async (e) => {
         e.preventDefault();
-        const user = auth.currentUser;
-        if (!user) return;
         const title = document.getElementById("hw-title").value.trim();
         const notes = document.getElementById("hw-notes").value.trim();
-        if (!title || !notes) return;
         await push(hwRef, {
           title,
           notes,
@@ -1077,10 +1101,12 @@
         e.target.reset();
       });
 
+      // Admin Approval Queue
       if (isStaff) {
         const usersRef = ref(db, `${ROOT_PATH}/users`);
-        onValue(usersRef, (snap) => {
+        const unsubUsers = onValue(usersRef, (snap) => {
           const listEl = document.getElementById("users-approval-list");
+          if (!listEl) return;
           const data = snap.val();
           if (!data) {
             listEl.innerHTML = `<div class="empty-state">No registered users yet.</div>`;
@@ -1092,22 +1118,27 @@
                 <div class="item-top">
                   <div>
                     <div class="item-title">${escapeHtml(u.name || "Unnamed")} (${escapeHtml(u.role || "student")})</div>
-                    <div class="item-sub">${escapeHtml(u.email)} — ${escapeHtml(u.school || "")} — ${escapeHtml(u.coach || "")} (${escapeHtml(u.grade || "")})</div>
+                    <div class="item-sub">${escapeHtml(u.email)} — ${escapeHtml(u.school || "")} (${escapeHtml(u.grade || "")})</div>
                   </div>
                   <span class="badge-status ${escapeAttr(u.status || "pending")}">${escapeHtml(u.status || "pending")}</span>
                 </div>
                 <div class="row-actions">
-                  <button class="btn btn-gold btn-sm" onclick="window.__setUserStatus('${u.uid}', 'approved')">Approve</button>
-                  <button class="btn btn-danger btn-sm" onclick="window.__setUserStatus('${u.uid}', 'rejected')">Reject</button>
+                  <button class="btn btn-gold btn-sm" data-user-status="${escapeAttr(u.uid)}" data-status="approved" type="button">Approve</button>
+                  <button class="btn btn-danger btn-sm" data-user-status="${escapeAttr(u.uid)}" data-status="rejected" type="button">Reject</button>
                 </div>
               </div>
             `)
             .join("");
-        });
 
-        window.__setUserStatus = async (uid, status) => {
-          await update(ref(db, `${ROOT_PATH}/users/${uid}`), { status });
-        };
+          listEl.querySelectorAll("[data-user-status]").forEach((btn) => {
+            btn.addEventListener("click", async () => {
+              const uid = btn.getAttribute("data-user-status");
+              const status = btn.getAttribute("data-status");
+              await update(ref(db, `${ROOT_PATH}/users/${uid}`), { status });
+            });
+          });
+        });
+        activeUnsubscribers.push(unsubUsers);
       }
     }
 
