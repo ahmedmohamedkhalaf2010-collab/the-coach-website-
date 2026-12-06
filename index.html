@@ -944,7 +944,7 @@
             <div>
                 <span class="text-[10px] font-mono uppercase tracking-widest text-amber-400">SENDER: thecoachigcse@gmail.com</span>
                 <h3 class="text-lg font-extrabold text-white mt-1">Forgot Password</h3>
-                <p class="text-xs text-zinc-400 mt-1">Enter your account email to send a password reset code from <strong class="text-white">thecoachigcse@gmail.com</strong>.</p>
+                <p class="text-xs text-zinc-400 mt-1">Enter your registered account email to receive a 6-digit password reset code from <strong class="text-white">thecoachigcse@gmail.com</strong>.</p>
             </div>
 
             <form id="forgot-request-form" onsubmit="sendResetEmailFromCoach(event)" class="space-y-3">
@@ -960,7 +960,7 @@
             <div id="reset-confirm-box" class="hidden pt-3 border-t border-white/10 space-y-3">
                 <div id="reset-email-preview" class="p-3 rounded-2xl bg-obsidian border border-amber-500/25 text-xs text-zinc-300 font-mono space-y-1"></div>
                 <form onsubmit="completePasswordReset(event)" class="space-y-2.5">
-                    <input id="reset-token-input" type="text" required placeholder="Enter Reset Code" class="w-full px-3.5 py-2 rounded-xl bg-obsidian border border-white/10 text-sm text-white font-mono">
+                    <input id="reset-token-input" type="text" required placeholder="Enter Reset Code from Email" class="w-full px-3.5 py-2 rounded-xl bg-obsidian border border-white/10 text-sm text-white font-mono">
                     <div class="relative">
                         <input id="reset-new-pass-input" type="password" required minlength="6" placeholder="New Password (min 6 chars)" class="w-full pr-10 px-3.5 py-2 rounded-xl bg-obsidian border border-white/10 text-sm text-white">
                         <button type="button" onclick="togglePasswordVisibility('reset-new-pass-input', 'eye-reset-new')" title="Show / Hide Password" class="absolute inset-y-0 right-0 px-3 text-zinc-400 hover:text-amber-400 flex items-center">
@@ -974,12 +974,12 @@
             </div>
 
             <details id="gmail-relay-details" class="pt-2 border-t border-white/10 text-xs">
-                <summary class="cursor-pointer text-amber-300 font-semibold">Gmail Relay Settings (EmailJS / Webhook)</summary>
+                <summary class="cursor-pointer text-amber-300 font-semibold">Gmail Relay Settings (Google Apps Script / EmailJS)</summary>
                 <div class="mt-2.5 space-y-2">
-                    <input id="cfg-emailjs-service" type="text" placeholder="EmailJS Service ID (e.g. service_xxxx)" class="w-full px-3 py-2 rounded-xl bg-obsidian border border-white/10 text-xs text-white font-mono">
-                    <input id="cfg-emailjs-template" type="text" placeholder="EmailJS Template ID (e.g. template_vbcrt2d)" class="w-full px-3 py-2 rounded-xl bg-obsidian border border-white/10 text-xs text-white font-mono">
-                    <input id="cfg-emailjs-key" type="text" placeholder="EmailJS Public Key" class="w-full px-3 py-2 rounded-xl bg-obsidian border border-white/10 text-xs text-white font-mono">
-                    <input id="cfg-relay-webhook" type="url" placeholder="Optional Backend Mailer Webhook URL" class="w-full px-3 py-2 rounded-xl bg-obsidian border border-white/10 text-xs text-white font-mono">
+                    <input id="cfg-relay-webhook" type="url" placeholder="Google Apps Script Web App URL (https://script.google.com/.../exec)" class="w-full px-3 py-2 rounded-xl bg-obsidian border border-white/10 text-xs text-white font-mono">
+                    <input id="cfg-emailjs-service" type="text" placeholder="Optional EmailJS Service ID (e.g. service_xxxx)" class="w-full px-3 py-2 rounded-xl bg-obsidian border border-white/10 text-xs text-white font-mono">
+                    <input id="cfg-emailjs-template" type="text" placeholder="Optional EmailJS Template ID (e.g. template_vbcrt2d)" class="w-full px-3 py-2 rounded-xl bg-obsidian border border-white/10 text-xs text-white font-mono">
+                    <input id="cfg-emailjs-key" type="text" placeholder="Optional EmailJS Public Key" class="w-full px-3 py-2 rounded-xl bg-obsidian border border-white/10 text-xs text-white font-mono">
                     <button type="button" onclick="saveEmailGatewaySettings()" class="w-full py-2 rounded-xl bg-white/10 hover:bg-white/15 text-white font-semibold text-xs">
                         Save Mail Gateway Settings
                     </button>
@@ -2085,14 +2085,14 @@
             showToast('Signed out.');
         }
 
-        // ==================== FORGOT PASSWORD (GUARANTEED CONFIRMATION + EMAILJS) ====================
+        // ==================== FORGOT PASSWORD (VERIFIED ACCOUNT + REAL EMAIL DELIVERY) ====================
         function openForgotPasswordModal() {
             const m = document.getElementById('forgot-modal');
             document.getElementById('reset-confirm-box').classList.add('hidden');
+            document.getElementById('cfg-relay-webhook').value = db.settings.relayWebhook || '';
             document.getElementById('cfg-emailjs-service').value = db.settings.emailjsService || '';
             document.getElementById('cfg-emailjs-template').value = db.settings.emailjsTemplate || 'template_vbcrt2d';
             document.getElementById('cfg-emailjs-key').value = db.settings.emailjsKey || '';
-            document.getElementById('cfg-relay-webhook').value = db.settings.relayWebhook || '';
             m.classList.remove('hidden');
             m.classList.add('flex');
             lucide.createIcons();
@@ -2104,10 +2104,10 @@
         }
 
         function saveEmailGatewaySettings() {
+            db.settings.relayWebhook = document.getElementById('cfg-relay-webhook').value.trim();
             db.settings.emailjsService = document.getElementById('cfg-emailjs-service').value.trim();
             db.settings.emailjsTemplate = document.getElementById('cfg-emailjs-template').value.trim() || 'template_vbcrt2d';
             db.settings.emailjsKey = document.getElementById('cfg-emailjs-key').value.trim();
-            db.settings.relayWebhook = document.getElementById('cfg-relay-webhook').value.trim();
             saveData();
             showToast('Gmail relay settings saved.');
         }
@@ -2126,83 +2126,110 @@
                 return;
             }
 
-            const code = String(Math.floor(100000 + Math.random() * 900000));
-            db.pendingResets[email] = { code, createdAt: new Date().toLocaleTimeString() };
+            // 1. Verify email belongs to a registered user
+            const accountExists = Array.isArray(db.users) && db.users.some(u => (u.email || '').toLowerCase() === email);
+            if (!accountExists) {
+                if (confirmBox) confirmBox.classList.add('hidden');
+                showToast('No registered account found for this email address.');
+                return;
+            }
 
+            const webhookUrl = (db.settings?.relayWebhook || '').trim();
+            const serviceId = (db.settings?.emailjsService || '').trim();
+            const tplId = (db.settings?.emailjsTemplate || 'template_vbcrt2d').trim();
+            const publicKey = (db.settings?.emailjsKey || '').trim();
+
+            if (!webhookUrl && (!serviceId || !tplId || !publicKey)) {
+                if (confirmBox) confirmBox.classList.add('hidden');
+                showToast('Mail gateway is not set up yet. Add Google Apps Script URL or EmailJS keys under Gmail Relay Settings.');
+                return;
+            }
+
+            const code = String(Math.floor(100000 + Math.random() * 900000));
             if (submitBtn) {
                 submitBtn.disabled = true;
                 submitBtn.textContent = 'Sending...';
             }
 
             let sentToGmail = false;
-            const tplId = db.settings?.emailjsTemplate || 'template_vbcrt2d';
-            let statusMsg = `Open "Gmail Relay Settings" below and add your EmailJS Service ID & Public Key (Template ID: ${tplId}) to send directly to Gmail.`;
+            let statusMsg = '';
 
             try {
-                if (db.settings?.relayWebhook) {
-                    const res = await fetch(db.settings.relayWebhook, {
+                if (webhookUrl) {
+                    const res = await fetch(webhookUrl, {
                         method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
+                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                         body: JSON.stringify({
                             from_email: COACH_SENDER_EMAIL,
                             to_email: email,
                             reset_code: code,
-                            subject: 'THE COACH Password Reset Code'
+                            subject: 'THE COACH — Password Reset Code'
                         })
                     });
-                    if (res.ok) {
+                    const data = await res.json().catch(() => ({}));
+                    if (res.ok && data.ok !== false) {
                         sentToGmail = true;
-                        statusMsg = `Reset email sent to ${email} via mail relay.`;
+                        statusMsg = `A 6-digit reset code was sent to ${email}. Check your Gmail Inbox or Spam folder.`;
                     } else {
-                        statusMsg = `Mail relay returned status ${res.status}. Use the reset code below.`;
+                        statusMsg = data.error || `Mail relay error (${res.status}).`;
                     }
-                } else if (db.settings?.emailjsService && tplId && db.settings?.emailjsKey) {
+                } else {
                     const res = await fetch('https://api.emailjs.com/api/v1.0/email/send', {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
                         body: JSON.stringify({
-                            service_id: db.settings.emailjsService,
+                            service_id: serviceId,
                             template_id: tplId,
-                            user_id: db.settings.emailjsKey,
+                            user_id: publicKey,
                             template_params: {
                                 from_email: COACH_SENDER_EMAIL,
                                 to_email: email,
                                 reset_code: code,
-                                subject: 'THE COACH Password Reset Code'
+                                subject: 'THE COACH — Password Reset Code'
                             }
                         })
                     });
-                    const errText = !res.ok ? await res.text().catch(() => '') : '';
                     if (res.ok) {
                         sentToGmail = true;
-                        statusMsg = `Reset email sent to ${email}! Check your Gmail Inbox or Spam.`;
+                        statusMsg = `A 6-digit reset code was sent to ${email}. Check your Gmail Inbox or Spam folder.`;
                     } else {
-                        statusMsg = `EmailJS error (${res.status}): ${errText || 'Check Service ID, Template ID, and Public Key'}.`;
+                        const errText = await res.text().catch(() => '');
+                        statusMsg = `EmailJS failed (${res.status}): ${errText || 'Check your EmailJS credentials'}.`;
                     }
                 }
             } catch (err) {
-                statusMsg = `Mail service error: ${err?.message || 'Could not reach EmailJS'}.`;
+                statusMsg = `Network error while sending email: ${err?.message || 'Connection failed'}.`;
             } finally {
-                try { saveData(); } catch (_) {}
                 if (submitBtn) {
                     submitBtn.disabled = false;
                     submitBtn.textContent = 'Send Reset Email';
                 }
             }
 
+            if (!sentToGmail) {
+                if (confirmBox) confirmBox.classList.add('hidden');
+                showToast(statusMsg);
+                return;
+            }
+
+            db.pendingResets[email] = {
+                code,
+                expiresAt: Date.now() + 15 * 60 * 1000
+            };
+            try { saveData(); } catch (_) {}
+
             if (previewBox) {
                 previewBox.innerHTML = `
                     <div><span class="text-zinc-400">From:</span> <span class="text-amber-300">${COACH_SENDER_EMAIL}</span></div>
-                    <div><span class="text-zinc-400">To:</span> <span class="text-white">${escapeHTML(email)}</span></div>
-                    ${!sentToGmail ? `<div><span class="text-zinc-400">Reset Code:</span> <span class="text-emerald-400 font-bold">${code}</span></div>` : ''}
-                    <div class="text-[11px] ${sentToGmail ? 'text-emerald-400' : 'text-amber-300'} pt-1">${escapeHTML(statusMsg)}</div>
+                    <div><span class="text-zinc-400">Sent To:</span> <span class="text-white">${escapeHTML(email)}</span></div>
+                    <div class="text-[11px] text-emerald-400 pt-1">${escapeHTML(statusMsg)}</div>
                 `;
             }
 
             const tokenField = document.getElementById('reset-token-input');
             if (tokenField) tokenField.value = '';
             if (confirmBox) confirmBox.classList.remove('hidden');
-            showToast(sentToGmail ? `Reset email sent to ${email}!` : `Reset code ready: ${code}`);
+            showToast(`Reset code sent to ${email}!`);
         }
 
         function completePasswordReset(e) {
@@ -2212,8 +2239,8 @@
             const newPass = document.getElementById('reset-new-pass-input').value;
 
             const pending = db.pendingResets[email];
-            if (!pending || pending.code !== code) {
-                showToast('Invalid reset code.');
+            if (!pending || pending.code !== code || (pending.expiresAt && Date.now() > pending.expiresAt)) {
+                showToast('Invalid or expired reset code.');
                 return;
             }
             const userIdx = db.users.findIndex(u => u.email === email);
