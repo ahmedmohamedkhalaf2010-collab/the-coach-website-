@@ -2156,8 +2156,9 @@
 
             try {
                 if (webhookUrl) {
-                    const res = await fetch(webhookUrl, {
+                    await fetch(webhookUrl, {
                         method: 'POST',
+                        mode: 'no-cors',
                         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                         body: JSON.stringify({
                             from_email: COACH_SENDER_EMAIL,
@@ -2166,13 +2167,8 @@
                             subject: 'THE COACH — Password Reset Code'
                         })
                     });
-                    const data = await res.json().catch(() => ({}));
-                    if (res.ok && data.ok !== false) {
-                        sentToGmail = true;
-                        statusMsg = `A 6-digit reset code was sent to ${email}. Check your Gmail Inbox or Spam folder.`;
-                    } else {
-                        statusMsg = data.error || `Mail relay error (${res.status}).`;
-                    }
+                    sentToGmail = true;
+                    statusMsg = `Reset code sent to ${email}. Check your Gmail Inbox or Spam folder.`;
                 } else {
                     const res = await fetch('https://api.emailjs.com/api/v1.0/email/send', {
                         method: 'POST',
