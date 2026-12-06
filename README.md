@@ -166,7 +166,6 @@
       text-decoration: underline;
     }
 
-    /* Strict Login Gate */
     #auth-gate {
       min-height: calc(100vh - 63px);
       display: flex;
@@ -178,7 +177,7 @@
 
     .auth-card {
       width: 100%;
-      max-width: 420px;
+      max-width: 430px;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 16px;
@@ -290,7 +289,6 @@
       color: var(--warning);
     }
 
-    /* Protected Portal (Strictly empty & hidden until authenticated + approved) */
     #portal-shell {
       display: none;
       max-width: 1180px;
@@ -466,7 +464,6 @@
   </style>
 </head>
 <body>
-  <!-- Top Bar -->
   <header class="topbar">
     <div class="brand">
       <div class="brand-badge">TC</div>
@@ -479,7 +476,7 @@
     </div>
   </header>
 
-  <!-- STRICT LOGIN GATE (Shown first, zero access to protected portal before sign-in) -->
+  <!-- STRICT LOGIN GATE -->
   <section id="auth-gate" aria-label="Authentication Gate">
     <div class="auth-card">
       <div class="auth-header">
@@ -540,6 +537,10 @@
           <label for="reg-confirm-password">Confirm Password</label>
           <input id="reg-confirm-password" class="form-control" type="password" minlength="6" placeholder="Re-enter password" required />
         </div>
+        <div class="form-group">
+          <label for="reg-coach-code">The Coach Code (Optional — for Coach access only)</label>
+          <input id="reg-coach-code" class="form-control" type="password" placeholder="Enter coach code if you are The Coach" />
+        </div>
         <button class="btn btn-gold auth-submit" type="submit">Request Account</button>
         <div class="auth-footer-switch">
           <span>Already registered?</span>
@@ -567,7 +568,7 @@
   <!-- PROTECTED PORTAL (Strictly wiped and hidden until authenticated + approved) -->
   <main id="portal-shell"></main>
 
-  <!-- Immediate Theme, Mode Switch & Validation Script -->
+  <!-- Immediate Theme & Mode Switch Script -->
   <script>
     (function () {
       const themeBtn = document.getElementById("theme-toggle-btn");
@@ -674,6 +675,7 @@
     const db = getDatabase(app);
 
     const ROOT_PATH = "the_coach_academy";
+    const COACH_SECRET_CODE = "200867";
 
     const authGate = document.getElementById("auth-gate");
     const portalShell = document.getElementById("portal-shell");
@@ -698,7 +700,11 @@
       authGate.style.display = "flex";
     }
 
-    function renderPortalMarkup(profile, user, isStaff) {
+    function isCoachRole(role) {
+      return role === "coach" || role === "admin" || role === "teacher";
+    }
+
+    function renderPortalMarkup(profile, user, isCoach) {
       portalShell.innerHTML = `
         <div class="welcome-banner">
           <div>
@@ -716,7 +722,7 @@
           <button class="nav-pill active" data-view="lessons-view" type="button">Recorded Lessons</button>
           <button class="nav-pill" data-view="sessions-view" type="button">Live Sessions</button>
           <button class="nav-pill" data-view="homework-view" type="button">Homework & Grades</button>
-          ${isStaff ? `<button class="nav-pill" data-view="admin-view" type="button">Admin Console</button>` : ""}
+          ${isCoach ? `<button class="nav-pill" data-view="admin-view" type="button">Coach Console</button>` : ""}
         </nav>
 
         <section id="lessons-view" class="section-view active">
@@ -725,7 +731,7 @@
               <h3>Recorded Lessons</h3>
               <div id="lessons-list" class="list-stack"></div>
             </div>
-            ${isStaff ? `
+            ${isCoach ? `
               <div class="card">
                 <h3>Publish Recorded Lesson</h3>
                 <form id="add-lesson-form">
@@ -754,7 +760,7 @@
               <h3>Upcoming Live Sessions</h3>
               <div id="sessions-list" class="list-stack"></div>
             </div>
-            ${isStaff ? `
+            ${isCoach ? `
               <div class="card">
                 <h3>Schedule Live Session</h3>
                 <form id="add-session-form">
@@ -800,10 +806,10 @@
           </div>
         </section>
 
-        ${isStaff ? `
+        ${isCoach ? `
           <section id="admin-view" class="section-view">
             <div class="card">
-              <h3>Student & User Approval Queue</h3>
+              <h3>Student Approval Queue</h3>
               <div id="users-approval-list" class="list-stack"></div>
             </div>
           </section>
@@ -825,15 +831,15 @@
     function unlockPortal(profile, user) {
       cleanupPortalListeners();
       currentProfile = profile;
-      const isStaff = profile.role === "admin" || profile.role === "teacher";
+      const isCoach = isCoachRole(profile.role);
 
       authGate.style.display = "none";
       logoutBtn.style.display = "inline-flex";
       portalShell.style.display = "block";
       window.__clearAuthFeedback();
 
-      renderPortalMarkup(profile, user, isStaff);
-      bindPortalData(isStaff, user);
+      renderPortalMarkup(profile, user, isCoach);
+      bindPortalData(isCoach, user);
     }
 
     onAuthStateChanged(auth, async (user) => {
@@ -890,7 +896,7 @@
       }
     });
 
-    // Register
+    // Register: Coach if code === "200867", otherwise regular student
     document.getElementById("register-form").addEventListener("submit", async (e) => {
       e.preventDefault();
       window.__clearAuthFeedback();
@@ -901,9 +907,10 @@
       const email = document.getElementById("reg-email").value.trim();
       const password = document.getElementById("reg-password").value;
       const confirmPassword = document.getElementById("reg-confirm-password").value;
+      const coachCode = document.getElementById("reg-coach-code").value.trim();
 
       if (!name || !school || !grade || !email || !password || !confirmPassword) {
-        window.__showAuthFeedback("Please fill out all fields.", "error");
+        window.__showAuthFeedback("Please fill out all required fields.", "error");
         return;
       }
 
@@ -917,6 +924,11 @@
         return;
       }
 
+      const enteredCoachCode = coachCode.length > 0;
+      const validCoachCode = coachCode === COACH_SECRET_CODE;
+      const assignedRole = validCoachCode ? "coach" : "student";
+      const assignedStatus = validCoachCode ? "approved" : "pending";
+
       try {
         const cred = await createUserWithEmailAndPassword(auth, email, password);
         await set(ref(db, `${ROOT_PATH}/users/${cred.user.uid}`), {
@@ -925,15 +937,27 @@
           school,
           grade,
           email,
-          role: "student",
-          status: "pending",
+          role: assignedRole,
+          status: assignedStatus,
           createdAt: Date.now()
         });
 
-        await signOut(auth);
         e.target.reset();
         window.__switchAuthMode("login");
-        window.__showAuthFeedback("Account request submitted. Wait for approval before signing in.", "warning");
+
+        if (validCoachCode) {
+          window.__showAuthFeedback("Coach code verified! Registered as THE COACH.", "success");
+        } else if (enteredCoachCode) {
+          window.__showAuthFeedback(
+            "Incorrect coach code — registered as a regular student instead. Waiting for approval before access.",
+            "warning"
+          );
+        } else {
+          window.__showAuthFeedback(
+            "Registered as a regular student. Waiting for approval before signing in.",
+            "warning"
+          );
+        }
       } catch (err) {
         window.__showAuthFeedback(err.message || "Could not register account.", "error");
       }
@@ -959,13 +983,11 @@
       }
     });
 
-    // Sign Out
     logoutBtn.addEventListener("click", async () => {
       await signOut(auth);
     });
 
-    function bindPortalData(isStaff, user) {
-      // Lessons
+    function bindPortalData(isCoach, user) {
       const lessonsRef = ref(db, `${ROOT_PATH}/lessons`);
       const unsubLessons = onValue(lessonsRef, (snap) => {
         const listEl = document.getElementById("lessons-list");
@@ -993,7 +1015,7 @@
       activeUnsubscribers.push(unsubLessons);
 
       const addLessonForm = document.getElementById("add-lesson-form");
-      if (addLessonForm && isStaff) {
+      if (addLessonForm && isCoach) {
         addLessonForm.addEventListener("submit", async (e) => {
           e.preventDefault();
           const title = document.getElementById("lesson-title").value.trim();
@@ -1004,7 +1026,6 @@
         });
       }
 
-      // Sessions
       const sessionsRef = ref(db, `${ROOT_PATH}/sessions`);
       const unsubSessions = onValue(sessionsRef, (snap) => {
         const listEl = document.getElementById("sessions-list");
@@ -1031,7 +1052,7 @@
       activeUnsubscribers.push(unsubSessions);
 
       const addSessionForm = document.getElementById("add-session-form");
-      if (addSessionForm && isStaff) {
+      if (addSessionForm && isCoach) {
         addSessionForm.addEventListener("submit", async (e) => {
           e.preventDefault();
           const title = document.getElementById("session-title").value.trim();
@@ -1042,7 +1063,6 @@
         });
       }
 
-      // Homework
       const hwRef = ref(db, `${ROOT_PATH}/homework`);
       const unsubHw = onValue(hwRef, (snap) => {
         const listEl = document.getElementById("homework-list");
@@ -1054,7 +1074,7 @@
         }
         const rows = Object.entries(data)
           .reverse()
-          .filter(([_, item]) => isStaff || item.studentUid === currentProfile?.uid)
+          .filter(([_, item]) => isCoach || item.studentUid === currentProfile?.uid)
           .map(([id, item]) => `
             <div class="item-box">
               <div class="item-top">
@@ -1063,7 +1083,7 @@
               </div>
               <div class="item-sub">By: ${escapeHtml(item.studentName || item.studentEmail || "Student")}</div>
               <p style="margin-top: 8px; font-size: 0.88rem;">${escapeHtml(item.notes)}</p>
-              ${isStaff ? `
+              ${isCoach ? `
                 <div class="row-actions">
                   <input class="form-control" style="max-width: 150px; padding: 6px 9px;" type="text" placeholder="Score / Grade" id="grade-input-${id}" value="${escapeAttr(item.grade || "")}" />
                   <button class="btn btn-gold btn-sm" data-save-grade="${id}" type="button">Save Grade</button>
@@ -1101,8 +1121,7 @@
         e.target.reset();
       });
 
-      // Admin Approval Queue
-      if (isStaff) {
+      if (isCoach) {
         const usersRef = ref(db, `${ROOT_PATH}/users`);
         const unsubUsers = onValue(usersRef, (snap) => {
           const listEl = document.getElementById("users-approval-list");
