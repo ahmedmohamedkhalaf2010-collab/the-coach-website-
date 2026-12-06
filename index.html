@@ -75,7 +75,7 @@
     <!-- Toast Container -->
     <div id="toast-container" class="fixed bottom-5 right-5 z-[95] flex flex-col gap-2.5 pointer-events-none"></div>
 
-    <!-- ==================== ACCESS GATE (BLOCKS ALL ACCESS UNTIL APPROVED LOGIN) ==================== -->
+    <!-- ==================== ACCESS GATE ==================== -->
     <div id="access-gate-overlay" class="fixed inset-0 z-[60] bg-obsidian/98 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
         <div class="glass-card rounded-3xl max-w-md w-full p-6 sm:p-8 border border-amber-500/20 text-center space-y-6">
             <div class="w-14 h-14 mx-auto rounded-2xl bg-gold-gradient flex items-center justify-center text-obsidian font-extrabold text-2xl shadow-lg shadow-amber-500/20">
@@ -92,13 +92,13 @@
                 </div>
 
                 <div class="space-y-2.5 pt-1">
-                    <button onclick="openAuthModal('login')" class="w-full py-3 rounded-xl bg-gold-gradient text-obsidian font-bold text-sm shadow-lg shadow-amber-500/15">
+                    <button type="button" onclick="openAuthModal('login')" class="w-full py-3 rounded-xl bg-gold-gradient text-obsidian font-bold text-sm shadow-lg shadow-amber-500/15">
                         Sign In
                     </button>
-                    <button onclick="openAuthModal('signup')" class="w-full py-3 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] text-white font-semibold text-sm border border-white/10">
+                    <button type="button" onclick="openAuthModal('signup')" class="w-full py-3 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] text-white font-semibold text-sm border border-white/10">
                         Create Student / Coach Account
                     </button>
-                    <button onclick="openForgotPasswordModal()" class="w-full py-2 text-xs text-amber-400 hover:underline font-medium">
+                    <button type="button" onclick="openForgotPasswordModal()" class="w-full py-2 text-xs text-amber-400 hover:underline font-medium">
                         Forgot Password?
                     </button>
                 </div>
@@ -115,7 +115,7 @@
                 <div class="p-3.5 rounded-2xl bg-obsidian border border-white/[0.07] text-xs text-zinc-300">
                     Access to all academy materials remains locked until your Coach accepts your account.
                 </div>
-                <button onclick="logoutUser()" class="w-full py-2.5 rounded-xl bg-white/[0.07] hover:bg-white/[0.12] text-white font-semibold text-xs">
+                <button type="button" onclick="logoutUser()" class="w-full py-2.5 rounded-xl bg-white/[0.07] hover:bg-white/[0.12] text-white font-semibold text-xs">
                     Sign Out / Switch Account
                 </button>
             </div>
@@ -127,7 +127,6 @@
 
     <!-- ==================== FIXED LEFT SIDEBAR ==================== -->
     <aside id="left-sidebar" class="fixed inset-y-0 left-0 z-50 w-64 bg-sidebar border-r border-white/[0.06] flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-out">
-        <!-- Brand Header -->
         <div class="h-16 px-5 flex items-center justify-between border-b border-white/[0.06] shrink-0">
             <div class="flex items-center gap-3 cursor-pointer" onclick="switchTab('dashboard')">
                 <div class="w-9 h-9 rounded-xl bg-gold-gradient flex items-center justify-center text-obsidian font-extrabold text-lg shadow-md shadow-amber-500/20">
@@ -138,19 +137,18 @@
                     <span class="text-[10px] font-mono text-amber-400/90 uppercase tracking-widest mt-1 block">Math Academy</span>
                 </div>
             </div>
-            <button onclick="toggleMobileSidebar(false)" class="lg:hidden p-1.5 rounded-lg text-zinc-400 hover:text-white">
+            <button type="button" onclick="toggleMobileSidebar(false)" class="lg:hidden p-1.5 rounded-lg text-zinc-400 hover:text-white">
                 <i data-lucide="x" class="w-5 h-5"></i>
             </button>
         </div>
 
-        <!-- Navigation Menu -->
         <nav class="flex-1 overflow-y-auto px-3.5 py-4 space-y-1">
-            <button onclick="switchTab('dashboard')" data-tab="dashboard" class="side-nav-btn w-full flex items-center gap-3.5 px-4 py-2.5 rounded-full text-sm text-zinc-400 hover:text-zinc-100 hover:bg-white/[0.04] transition-all">
+            <button type="button" onclick="switchTab('dashboard')" data-tab="dashboard" class="side-nav-btn w-full flex items-center gap-3.5 px-4 py-2.5 rounded-full text-sm text-zinc-400 hover:text-zinc-100 hover:bg-white/[0.04] transition-all">
                 <i data-lucide="layout-grid" class="w-4 h-4 shrink-0"></i>
                 <span>Dashboard</span>
             </button>
 
-            <button onclick="switchTab('live')" data-tab="live" class="side-nav-btn w-full flex items-center justify-between px-4 py-2.5 rounded-full text-sm text-zinc-400 hover:text-zinc-100 hover:bg-white/[0.04] transition-all">
+            <button type="button" onclick="switchTab('live')" data-tab="live" class="side-nav-btn w-full flex items-center justify-between px-4 py-2.5 rounded-full text-sm text-zinc-400 hover:text-zinc-100 hover:bg-white/[0.04] transition-all">
                 <span class="flex items-center gap-3.5">
                     <i data-lucide="radio" class="w-4 h-4 shrink-0"></i>
                     <span>Live Sessions</span>
@@ -158,7 +156,7 @@
                 <span id="badge-live" class="text-[11px] font-mono opacity-75">0</span>
             </button>
 
-            <button onclick="switchTab('recordings')" data-tab="recordings" class="side-nav-btn w-full flex items-center justify-between px-4 py-2.5 rounded-full text-sm text-zinc-400 hover:text-zinc-100 hover:bg-white/[0.04] transition-all">
+            <button type="button" onclick="switchTab('recordings')" data-tab="recordings" class="side-nav-btn w-full flex items-center justify-between px-4 py-2.5 rounded-full text-sm text-zinc-400 hover:text-zinc-100 hover:bg-white/[0.04] transition-all">
                 <span class="flex items-center gap-3.5">
                     <i data-lucide="play-circle" class="w-4 h-4 shrink-0"></i>
                     <span>Recordings</span>
@@ -166,7 +164,7 @@
                 <span id="badge-recordings" class="text-[11px] font-mono opacity-75">0</span>
             </button>
 
-            <button onclick="switchTab('documents')" data-tab="documents" class="side-nav-btn w-full flex items-center justify-between px-4 py-2.5 rounded-full text-sm text-zinc-400 hover:text-zinc-100 hover:bg-white/[0.04] transition-all">
+            <button type="button" onclick="switchTab('documents')" data-tab="documents" class="side-nav-btn w-full flex items-center justify-between px-4 py-2.5 rounded-full text-sm text-zinc-400 hover:text-zinc-100 hover:bg-white/[0.04] transition-all">
                 <span class="flex items-center gap-3.5">
                     <i data-lucide="file-spreadsheet" class="w-4 h-4 shrink-0"></i>
                     <span>Documents & Sheets</span>
@@ -174,7 +172,7 @@
                 <span id="badge-documents" class="text-[11px] font-mono opacity-75">0</span>
             </button>
 
-            <button onclick="switchTab('homework')" data-tab="homework" class="side-nav-btn w-full flex items-center justify-between px-4 py-2.5 rounded-full text-sm text-zinc-400 hover:text-zinc-100 hover:bg-white/[0.04] transition-all">
+            <button type="button" onclick="switchTab('homework')" data-tab="homework" class="side-nav-btn w-full flex items-center justify-between px-4 py-2.5 rounded-full text-sm text-zinc-400 hover:text-zinc-100 hover:bg-white/[0.04] transition-all">
                 <span class="flex items-center gap-3.5">
                     <i data-lucide="book-check" class="w-4 h-4 shrink-0"></i>
                     <span>Homework</span>
@@ -182,7 +180,7 @@
                 <span id="badge-homework" class="text-[11px] font-mono opacity-75">0</span>
             </button>
 
-            <button onclick="switchTab('quizzes')" data-tab="quizzes" class="side-nav-btn w-full flex items-center justify-between px-4 py-2.5 rounded-full text-sm text-zinc-400 hover:text-zinc-100 hover:bg-white/[0.04] transition-all">
+            <button type="button" onclick="switchTab('quizzes')" data-tab="quizzes" class="side-nav-btn w-full flex items-center justify-between px-4 py-2.5 rounded-full text-sm text-zinc-400 hover:text-zinc-100 hover:bg-white/[0.04] transition-all">
                 <span class="flex items-center gap-3.5">
                     <i data-lucide="file-question" class="w-4 h-4 shrink-0"></i>
                     <span>Quizzes</span>
@@ -190,7 +188,7 @@
                 <span id="badge-quizzes" class="text-[11px] font-mono opacity-75">0</span>
             </button>
 
-            <button onclick="switchTab('exams')" data-tab="exams" class="side-nav-btn w-full flex items-center justify-between px-4 py-2.5 rounded-full text-sm text-zinc-400 hover:text-zinc-100 hover:bg-white/[0.04] transition-all">
+            <button type="button" onclick="switchTab('exams')" data-tab="exams" class="side-nav-btn w-full flex items-center justify-between px-4 py-2.5 rounded-full text-sm text-zinc-400 hover:text-zinc-100 hover:bg-white/[0.04] transition-all">
                 <span class="flex items-center gap-3.5">
                     <i data-lucide="files" class="w-4 h-4 shrink-0"></i>
                     <span>Exams</span>
@@ -198,23 +196,22 @@
                 <span id="badge-exams" class="text-[11px] font-mono opacity-75">0</span>
             </button>
 
-            <button onclick="switchTab('performance')" data-tab="performance" class="side-nav-btn w-full flex items-center gap-3.5 px-4 py-2.5 rounded-full text-sm text-zinc-400 hover:text-zinc-100 hover:bg-white/[0.04] transition-all">
+            <button type="button" onclick="switchTab('performance')" data-tab="performance" class="side-nav-btn w-full flex items-center gap-3.5 px-4 py-2.5 rounded-full text-sm text-zinc-400 hover:text-zinc-100 hover:bg-white/[0.04] transition-all">
                 <i data-lucide="bar-chart-2" class="w-4 h-4 shrink-0"></i>
                 <span>Performance</span>
             </button>
 
-            <button onclick="switchTab('leaderboard')" data-tab="leaderboard" class="side-nav-btn w-full flex items-center gap-3.5 px-4 py-2.5 rounded-full text-sm text-zinc-400 hover:text-zinc-100 hover:bg-white/[0.04] transition-all">
+            <button type="button" onclick="switchTab('leaderboard')" data-tab="leaderboard" class="side-nav-btn w-full flex items-center gap-3.5 px-4 py-2.5 rounded-full text-sm text-zinc-400 hover:text-zinc-100 hover:bg-white/[0.04] transition-all">
                 <i data-lucide="trophy" class="w-4 h-4 shrink-0"></i>
                 <span>Leaderboard</span>
             </button>
 
-            <button onclick="switchTab('session')" data-tab="session" class="side-nav-btn w-full flex items-center gap-3.5 px-4 py-2.5 rounded-full text-sm text-zinc-400 hover:text-zinc-100 hover:bg-white/[0.04] transition-all">
+            <button type="button" onclick="switchTab('session')" data-tab="session" class="side-nav-btn w-full flex items-center gap-3.5 px-4 py-2.5 rounded-full text-sm text-zinc-400 hover:text-zinc-100 hover:bg-white/[0.04] transition-all">
                 <i data-lucide="book-open" class="w-4 h-4 shrink-0"></i>
                 <span>Sessions Log</span>
             </button>
 
-            <!-- COACH ONLY: STUDENTS DIRECTORY & SCHOOLS -->
-            <button onclick="switchTab('students')" data-tab="students" class="teacher-only side-nav-btn w-full flex items-center justify-between px-4 py-2.5 rounded-full text-sm text-zinc-400 hover:text-zinc-100 hover:bg-white/[0.04] transition-all">
+            <button type="button" onclick="switchTab('students')" data-tab="students" class="teacher-only side-nav-btn w-full flex items-center justify-between px-4 py-2.5 rounded-full text-sm text-zinc-400 hover:text-zinc-100 hover:bg-white/[0.04] transition-all">
                 <span class="flex items-center gap-3.5">
                     <i data-lucide="users" class="w-4 h-4 shrink-0 text-amber-400"></i>
                     <span>Students</span>
@@ -222,7 +219,7 @@
                 <span id="badge-students" class="text-[11px] font-mono text-amber-400">0</span>
             </button>
 
-            <button onclick="switchTab('reports')" data-tab="reports" class="side-nav-btn w-full flex items-center justify-between px-4 py-2.5 rounded-full text-sm text-zinc-400 hover:text-zinc-100 hover:bg-white/[0.04] transition-all">
+            <button type="button" onclick="switchTab('reports')" data-tab="reports" class="side-nav-btn w-full flex items-center justify-between px-4 py-2.5 rounded-full text-sm text-zinc-400 hover:text-zinc-100 hover:bg-white/[0.04] transition-all">
                 <span class="flex items-center gap-3.5">
                     <i data-lucide="file-bar-chart" class="w-4 h-4 shrink-0"></i>
                     <span>Reports & Issues</span>
@@ -231,24 +228,23 @@
             </button>
         </nav>
 
-        <!-- Sidebar Bottom Profile & Coach Admin Controls -->
         <div class="p-3.5 border-t border-white/[0.06] space-y-2 shrink-0">
             <div id="sidebar-account-card" class="p-2.5 rounded-2xl bg-white/[0.03] border border-white/[0.06] flex items-center justify-between gap-2">
                 <div class="min-w-0">
                     <div id="sidebar-user-name" class="text-xs font-bold text-white truncate">Not Signed In</div>
                     <div id="sidebar-user-role" class="text-[10px] font-mono text-zinc-400 truncate">Sign in required</div>
                 </div>
-                <button onclick="openProfileModal()" class="px-2.5 py-1.5 rounded-lg bg-amber-500/15 text-amber-300 hover:bg-amber-500/25 text-[11px] font-semibold shrink-0">
+                <button type="button" onclick="openProfileModal()" class="px-2.5 py-1.5 rounded-lg bg-amber-500/15 text-amber-300 hover:bg-amber-500/25 text-[11px] font-semibold shrink-0">
                     Profile
                 </button>
             </div>
 
-            <button onclick="openForgotPasswordModal()" class="w-full py-1.5 px-3 rounded-xl bg-white/[0.03] hover:bg-white/[0.07] text-[11px] text-zinc-300 flex items-center justify-center gap-1.5 transition">
+            <button type="button" onclick="openForgotPasswordModal()" class="w-full py-1.5 px-3 rounded-xl bg-white/[0.03] hover:bg-white/[0.07] text-[11px] text-zinc-300 flex items-center justify-center gap-1.5 transition">
                 <i data-lucide="key-round" class="w-3.5 h-3.5 text-amber-400"></i> Reset Password
             </button>
 
             <div class="teacher-only flex items-center gap-2">
-                <button onclick="exportDataJSON()" title="Export Backup JSON" class="flex-1 py-2 px-2.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] text-[11px] font-medium text-zinc-300 flex items-center justify-center gap-1.5 transition">
+                <button type="button" onclick="exportDataJSON()" title="Export Backup JSON" class="flex-1 py-2 px-2.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] text-[11px] font-medium text-zinc-300 flex items-center justify-center gap-1.5 transition">
                     <i data-lucide="download" class="w-3.5 h-3.5 text-amber-400"></i> Backup
                 </button>
                 <label title="Restore Backup JSON" class="flex-1 py-2 px-2.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] text-[11px] font-medium text-zinc-300 flex items-center justify-center gap-1.5 cursor-pointer transition">
@@ -262,32 +258,29 @@
     <!-- ==================== MAIN WORKSPACE AREA ==================== -->
     <div id="main-workspace" class="w-full min-h-screen lg:pl-64 flex flex-col">
 
-        <!-- Top Utility Header -->
         <header class="sticky top-0 z-30 min-h-[64px] py-2.5 bg-obsidian/90 backdrop-blur-xl border-b border-white/[0.06] px-4 sm:px-8 flex flex-wrap items-center justify-between gap-3">
             <div class="flex items-center gap-3 min-w-0">
-                <button onclick="toggleMobileSidebar(true)" class="lg:hidden p-2 rounded-xl bg-white/[0.05] text-zinc-300 hover:text-white shrink-0">
+                <button type="button" onclick="toggleMobileSidebar(true)" class="lg:hidden p-2 rounded-xl bg-white/[0.05] text-zinc-300 hover:text-white shrink-0">
                     <i data-lucide="menu" class="w-5 h-5"></i>
                 </button>
                 <h1 id="page-title" class="text-base sm:text-lg font-bold text-white tracking-tight truncate">Dashboard</h1>
             </div>
 
-            <!-- Right Controls -->
             <div class="flex flex-wrap items-center gap-2">
                 <div id="coach-school-switcher-wrap" class="hidden"></div>
 
-                <button onclick="openIssueModal()" class="px-3 py-1.5 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/25 text-rose-300 text-xs font-semibold flex items-center gap-1.5 transition">
+                <button type="button" onclick="openIssueModal()" class="px-3 py-1.5 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/25 text-rose-300 text-xs font-semibold flex items-center gap-1.5 transition">
                     <i data-lucide="flag" class="w-3.5 h-3.5"></i> <span class="hidden sm:inline">Report Issue</span>
                 </button>
 
                 <div id="header-auth-controls" class="flex items-center gap-2">
-                    <button onclick="openAuthModal('login')" class="px-3.5 py-1.5 rounded-xl bg-gold-gradient text-obsidian text-xs font-bold">
+                    <button type="button" onclick="openAuthModal('login')" class="px-3.5 py-1.5 rounded-xl bg-gold-gradient text-obsidian text-xs font-bold">
                         Sign In / Sign Up
                     </button>
                 </div>
             </div>
         </header>
 
-        <!-- Dynamic Content Canvas -->
         <main class="flex-1 p-4 sm:p-8 max-w-6xl w-full mx-auto space-y-6">
 
             <!-- 1. DASHBOARD -->
@@ -305,19 +298,18 @@
                         </p>
                     </div>
                     <div class="flex flex-wrap items-center gap-2.5 shrink-0">
-                        <button onclick="openCreateModal('announcement')" class="teacher-only px-4 py-2.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/30 text-amber-300 font-bold text-xs sm:text-sm flex items-center gap-2 transition">
+                        <button type="button" onclick="openCreateModal('announcement')" class="teacher-only px-4 py-2.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/30 text-amber-300 font-bold text-xs sm:text-sm flex items-center gap-2 transition">
                             <i data-lucide="megaphone" class="w-4 h-4 shrink-0"></i> Post Announcement
                         </button>
-                        <button onclick="switchTab('students')" class="teacher-only px-4 py-2.5 rounded-xl bg-periwinkle/20 hover:bg-periwinkle/30 border border-periwinkle/30 text-periwinkle font-bold text-xs sm:text-sm flex items-center gap-2 transition">
+                        <button type="button" onclick="switchTab('students')" class="teacher-only px-4 py-2.5 rounded-xl bg-periwinkle/20 hover:bg-periwinkle/30 border border-periwinkle/30 text-periwinkle font-bold text-xs sm:text-sm flex items-center gap-2 transition">
                             <i data-lucide="users" class="w-4 h-4 shrink-0"></i> Manage Students & PDF
                         </button>
-                        <button onclick="switchTab('homework')" class="px-4 py-2.5 rounded-xl bg-gold-gradient text-obsidian font-bold text-xs sm:text-sm flex items-center gap-2 shadow-lg shadow-amber-500/15">
+                        <button type="button" onclick="switchTab('homework')" class="px-4 py-2.5 rounded-xl bg-gold-gradient text-obsidian font-bold text-xs sm:text-sm flex items-center gap-2 shadow-lg shadow-amber-500/15">
                             <i data-lucide="book-check" class="w-4 h-4 shrink-0"></i> Homework
                         </button>
                     </div>
                 </div>
 
-                <!-- Real-Time Counters -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                     <div onclick="switchTab('live')" class="glass-card rounded-2xl p-5 cursor-pointer hover:border-amber-500/30 transition">
                         <div class="flex items-center justify-between text-zinc-400 text-xs mb-2">
@@ -349,7 +341,6 @@
                     </div>
                 </div>
 
-                <!-- Quick Module Launchpad -->
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                     <div onclick="switchTab('quizzes')" class="glass-card rounded-2xl p-5 flex items-center justify-between cursor-pointer hover:border-white/15 transition">
                         <div>
@@ -382,7 +373,7 @@
                         <h2 class="text-xl font-bold text-white">Live Sessions</h2>
                         <p class="text-xs text-zinc-400">Join scheduled Zoom / Google Meet math sessions.</p>
                     </div>
-                    <button onclick="openCreateModal('live')" class="teacher-only px-4 py-2.5 rounded-xl bg-gold-gradient text-obsidian font-bold text-xs flex items-center gap-2 self-start">
+                    <button type="button" onclick="openCreateModal('live')" class="teacher-only px-4 py-2.5 rounded-xl bg-gold-gradient text-obsidian font-bold text-xs flex items-center gap-2 self-start">
                         <i data-lucide="plus" class="w-4 h-4"></i> New Live Session
                     </button>
                 </div>
@@ -396,12 +387,11 @@
                         <h2 class="text-xl font-bold text-white">Recordings</h2>
                         <p class="text-xs text-zinc-400">Watch recorded lessons inside the built-in player with live Coach watch tracking.</p>
                     </div>
-                    <button onclick="openCreateModal('recording')" class="teacher-only px-4 py-2.5 rounded-xl bg-gold-gradient text-obsidian font-bold text-xs flex items-center gap-2 self-start">
+                    <button type="button" onclick="openCreateModal('recording')" class="teacher-only px-4 py-2.5 rounded-xl bg-gold-gradient text-obsidian font-bold text-xs flex items-center gap-2 self-start">
                         <i data-lucide="plus" class="w-4 h-4"></i> Add Recording
                     </button>
                 </div>
 
-                <!-- COACH ONLY: RECORDING WATCH ACTIVITY LOG -->
                 <div id="coach-watch-analytics-box" class="teacher-only glass-card rounded-3xl p-6 border border-amber-500/25 space-y-4">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                         <div>
@@ -423,7 +413,7 @@
                         <h2 class="text-xl font-bold text-white">Documents & Sheets</h2>
                         <p class="text-xs text-zinc-400">Download classified past-paper sheets, summaries, and mark schemes.</p>
                     </div>
-                    <button onclick="openCreateModal('document')" class="teacher-only px-4 py-2.5 rounded-xl bg-gold-gradient text-obsidian font-bold text-xs flex items-center gap-2 self-start">
+                    <button type="button" onclick="openCreateModal('document')" class="teacher-only px-4 py-2.5 rounded-xl bg-gold-gradient text-obsidian font-bold text-xs flex items-center gap-2 self-start">
                         <i data-lucide="plus" class="w-4 h-4"></i> Add Document / Sheet
                     </button>
                 </div>
@@ -437,7 +427,7 @@
                         <h2 class="text-xl font-bold text-white">Homework</h2>
                         <p class="text-xs text-zinc-400">Download homework sheets, submit solutions (+10 Leaderboard pts automatically!), and view your graded feedback.</p>
                     </div>
-                    <button onclick="openCreateModal('homework')" class="teacher-only px-4 py-2.5 rounded-xl bg-gold-gradient text-obsidian font-bold text-xs flex items-center gap-2 self-start">
+                    <button type="button" onclick="openCreateModal('homework')" class="teacher-only px-4 py-2.5 rounded-xl bg-gold-gradient text-obsidian font-bold text-xs flex items-center gap-2 self-start">
                         <i data-lucide="plus" class="w-4 h-4"></i> Create Homework
                     </button>
                 </div>
@@ -495,10 +485,10 @@
                         <p class="text-xs text-zinc-400">Take auto-graded MCQ quizzes directly on the platform or open external forms.</p>
                     </div>
                     <div class="flex flex-wrap gap-2">
-                        <button onclick="openQuizBuilderModal()" class="teacher-only px-4 py-2.5 rounded-xl bg-gold-gradient text-obsidian font-bold text-xs flex items-center gap-2">
+                        <button type="button" onclick="openQuizBuilderModal()" class="teacher-only px-4 py-2.5 rounded-xl bg-gold-gradient text-obsidian font-bold text-xs flex items-center gap-2">
                             <i data-lucide="sparkles" class="w-4 h-4"></i> Build Interactive MCQ Quiz
                         </button>
-                        <button onclick="openCreateModal('quiz')" class="teacher-only px-4 py-2.5 rounded-xl bg-white/[0.08] hover:bg-white/[0.12] text-white font-semibold text-xs flex items-center gap-2">
+                        <button type="button" onclick="openCreateModal('quiz')" class="teacher-only px-4 py-2.5 rounded-xl bg-white/[0.08] hover:bg-white/[0.12] text-white font-semibold text-xs flex items-center gap-2">
                             <i data-lucide="link" class="w-4 h-4 text-periwinkle"></i> Add External Link Quiz
                         </button>
                     </div>
@@ -514,10 +504,10 @@
                         <p class="text-xs text-zinc-400">Dynamic IGCSE grade boundaries (A*, A, B, C, D, U) calculated automatically.</p>
                     </div>
                     <div class="flex flex-wrap gap-2">
-                        <button onclick="openCreateModal('exam')" class="teacher-only px-4 py-2.5 rounded-xl bg-gold-gradient text-obsidian font-bold text-xs flex items-center gap-2">
+                        <button type="button" onclick="openCreateModal('exam')" class="teacher-only px-4 py-2.5 rounded-xl bg-gold-gradient text-obsidian font-bold text-xs flex items-center gap-2">
                             <i data-lucide="plus" class="w-4 h-4"></i> Schedule / Upload Exam
                         </button>
-                        <button onclick="openCreateModal('exam_result')" class="teacher-only px-4 py-2.5 rounded-xl bg-white/[0.08] hover:bg-white/[0.12] text-white font-semibold text-xs flex items-center gap-2">
+                        <button type="button" onclick="openCreateModal('exam_result')" class="teacher-only px-4 py-2.5 rounded-xl bg-white/[0.08] hover:bg-white/[0.12] text-white font-semibold text-xs flex items-center gap-2">
                             <i data-lucide="calculator" class="w-4 h-4 text-amber-400"></i> Enter Student Exam Score
                         </button>
                     </div>
@@ -541,7 +531,7 @@
                         <h2 class="text-xl font-bold text-white">Performance Tracker</h2>
                         <p class="text-xs text-zinc-400">Continuous assessment history across quizzes, homework, and mocks.</p>
                     </div>
-                    <button onclick="openCreateModal('performance')" class="teacher-only px-4 py-2.5 rounded-xl bg-gold-gradient text-obsidian font-bold text-xs flex items-center gap-2 self-start">
+                    <button type="button" onclick="openCreateModal('performance')" class="teacher-only px-4 py-2.5 rounded-xl bg-gold-gradient text-obsidian font-bold text-xs flex items-center gap-2 self-start">
                         <i data-lucide="plus" class="w-4 h-4"></i> Record Grade
                     </button>
                 </div>
@@ -555,7 +545,7 @@
                         <h2 class="text-xl font-bold text-white">Leaderboard</h2>
                         <p class="text-xs text-zinc-400">Top-performing students ranked by total points earned (Homework, Quizzes & Coach Awards).</p>
                     </div>
-                    <button onclick="openCreateModal('leaderboard')" class="teacher-only px-4 py-2.5 rounded-xl bg-gold-gradient text-obsidian font-bold text-xs flex items-center gap-2 self-start">
+                    <button type="button" onclick="openCreateModal('leaderboard')" class="teacher-only px-4 py-2.5 rounded-xl bg-gold-gradient text-obsidian font-bold text-xs flex items-center gap-2 self-start">
                         <i data-lucide="plus" class="w-4 h-4"></i> Award / Add Points
                     </button>
                 </div>
@@ -569,7 +559,7 @@
                         <h2 class="text-xl font-bold text-white">Sessions Log</h2>
                         <p class="text-xs text-zinc-400">Syllabus topics covered in each session and attendance notes.</p>
                     </div>
-                    <button onclick="openCreateModal('session')" class="teacher-only px-4 py-2.5 rounded-xl bg-gold-gradient text-obsidian font-bold text-xs flex items-center gap-2 self-start">
+                    <button type="button" onclick="openCreateModal('session')" class="teacher-only px-4 py-2.5 rounded-xl bg-gold-gradient text-obsidian font-bold text-xs flex items-center gap-2 self-start">
                         <i data-lucide="plus" class="w-4 h-4"></i> Log Session
                     </button>
                 </div>
@@ -627,10 +617,10 @@
                         <p class="text-xs text-zinc-400">Progress reports, pending approvals, and student-submitted issues.</p>
                     </div>
                     <div class="flex gap-2">
-                        <button onclick="openIssueModal()" class="px-4 py-2.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/30 font-semibold text-xs flex items-center gap-1.5">
+                        <button type="button" onclick="openIssueModal()" class="px-4 py-2.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/30 font-semibold text-xs flex items-center gap-1.5">
                             <i data-lucide="flag" class="w-3.5 h-3.5"></i> Report an Issue
                         </button>
-                        <button onclick="openCreateModal('report')" class="teacher-only px-4 py-2.5 rounded-xl bg-gold-gradient text-obsidian font-bold text-xs flex items-center gap-2">
+                        <button type="button" onclick="openCreateModal('report')" class="teacher-only px-4 py-2.5 rounded-xl bg-gold-gradient text-obsidian font-bold text-xs flex items-center gap-2">
                             <i data-lucide="plus" class="w-4 h-4"></i> Create Student Report
                         </button>
                     </div>
@@ -657,7 +647,7 @@
                     <span id="player-rec-topic" class="text-[10px] font-mono uppercase tracking-widest text-periwinkle">RECORDED SESSION</span>
                     <h3 id="player-rec-title" class="text-lg font-bold text-white mt-0.5">Session Video</h3>
                 </div>
-                <button onclick="closeRecordingPlayer()" class="w-8 h-8 rounded-xl bg-white/5 text-zinc-400 hover:text-white flex items-center justify-center shrink-0">
+                <button type="button" onclick="closeRecordingPlayer()" class="w-8 h-8 rounded-xl bg-white/5 text-zinc-400 hover:text-white flex items-center justify-center shrink-0">
                     <i data-lucide="x" class="w-4 h-4"></i>
                 </button>
             </div>
@@ -674,7 +664,7 @@
                     <p class="text-[11px] text-zinc-400">Progress updates automatically while watching or by dragging the slider above.</p>
                 </div>
                 <div class="flex items-center gap-2 shrink-0">
-                    <button onclick="manualUpdateWatchPercent(100)" class="px-3.5 py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/30 text-emerald-300 text-xs font-bold">
+                    <button type="button" onclick="manualUpdateWatchPercent(100)" class="px-3.5 py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/30 text-emerald-300 text-xs font-bold">
                         ✓ Complete (100%)
                     </button>
                     <a id="player-external-fallback" href="#" target="_blank" rel="noopener" class="px-3 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] text-zinc-300 text-xs font-semibold flex items-center gap-1">
@@ -688,7 +678,7 @@
     <!-- ==================== PROFILE & COACH ADMIN MODAL ==================== -->
     <div id="profile-modal" class="fixed inset-0 z-[70] hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
         <div class="glass-card rounded-3xl max-w-md w-full p-6 border border-white/10 relative max-h-[90vh] overflow-y-auto space-y-5">
-            <button onclick="closeProfileModal()" class="absolute top-5 right-5 w-8 h-8 rounded-xl bg-white/5 text-zinc-400 hover:text-white flex items-center justify-center">
+            <button type="button" onclick="closeProfileModal()" class="absolute top-5 right-5 w-8 h-8 rounded-xl bg-white/5 text-zinc-400 hover:text-white flex items-center justify-center">
                 <i data-lucide="x" class="w-4 h-4"></i>
             </button>
 
@@ -700,17 +690,17 @@
             <div id="profile-details-card" class="p-4 rounded-2xl bg-obsidian border border-white/10 space-y-1.5 text-xs"></div>
 
             <div class="grid grid-cols-2 gap-2.5">
-                <button onclick="closeProfileModal(); openAuthModal('login');" class="py-2.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] text-white font-semibold text-xs">
+                <button type="button" onclick="closeProfileModal(); openAuthModal('login');" class="py-2.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] text-white font-semibold text-xs">
                     Switch Account
                 </button>
-                <button id="btn-logout-profile" onclick="logoutUser(); closeProfileModal();" class="py-2.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] text-zinc-300 font-semibold text-xs">
+                <button type="button" id="btn-logout-profile" onclick="logoutUser(); closeProfileModal();" class="py-2.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] text-zinc-300 font-semibold text-xs">
                     Sign Out
                 </button>
             </div>
 
             <div id="profile-delete-wrap" class="pt-3 border-t border-white/10 space-y-2 hidden">
                 <p class="text-[11px] text-zinc-400">Need to remove your current account permanently?</p>
-                <button onclick="deleteOwnAccount()" class="w-full py-2.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-300 font-bold text-xs flex items-center justify-center gap-1.5">
+                <button type="button" onclick="deleteOwnAccount()" class="w-full py-2.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-300 font-bold text-xs flex items-center justify-center gap-1.5">
                     <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Delete My Account Permanently
                 </button>
             </div>
@@ -753,10 +743,10 @@
                     <h3 id="pdf-modal-student-title" class="text-lg font-bold text-white">Student Report Preview</h3>
                 </div>
                 <div class="flex items-center gap-2">
-                    <button onclick="downloadParentReportPDF()" class="px-4 py-2 rounded-xl bg-gold-gradient text-obsidian font-bold text-xs flex items-center gap-1.5 shadow-lg shadow-amber-500/20">
+                    <button type="button" onclick="downloadParentReportPDF()" class="px-4 py-2 rounded-xl bg-gold-gradient text-obsidian font-bold text-xs flex items-center gap-1.5 shadow-lg shadow-amber-500/20">
                         <i data-lucide="file-down" class="w-4 h-4"></i> Download PDF for Parent
                     </button>
-                    <button onclick="closeParentPdfModal()" class="w-8 h-8 rounded-xl bg-white/5 text-zinc-400 hover:text-white flex items-center justify-center">
+                    <button type="button" onclick="closeParentPdfModal()" class="w-8 h-8 rounded-xl bg-white/5 text-zinc-400 hover:text-white flex items-center justify-center">
                         <i data-lucide="x" class="w-4 h-4"></i>
                     </button>
                 </div>
@@ -771,7 +761,7 @@
     <!-- ==================== UNIVERSAL CREATE MODAL ==================== -->
     <div id="create-modal" class="fixed inset-0 z-[70] hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
         <div class="glass-card rounded-3xl max-w-md w-full p-6 border border-white/10 relative max-h-[90vh] overflow-y-auto">
-            <button onclick="closeCreateModal()" class="absolute top-5 right-5 w-8 h-8 rounded-xl bg-white/5 text-zinc-400 hover:text-white flex items-center justify-center">
+            <button type="button" onclick="closeCreateModal()" class="absolute top-5 right-5 w-8 h-8 rounded-xl bg-white/5 text-zinc-400 hover:text-white flex items-center justify-center">
                 <i data-lucide="x" class="w-4 h-4"></i>
             </button>
             <h3 id="modal-title" class="text-lg font-bold text-white mb-4">Add Item</h3>
@@ -788,7 +778,7 @@
     <!-- ==================== INTERACTIVE QUIZ BUILDER MODAL (COACH) ==================== -->
     <div id="quiz-builder-modal" class="fixed inset-0 z-[70] hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
         <div class="glass-card rounded-3xl max-w-2xl w-full p-6 border border-white/10 relative max-h-[90vh] overflow-y-auto space-y-4">
-            <button onclick="closeQuizBuilderModal()" class="absolute top-5 right-5 w-8 h-8 rounded-xl bg-white/5 text-zinc-400 hover:text-white flex items-center justify-center">
+            <button type="button" onclick="closeQuizBuilderModal()" class="absolute top-5 right-5 w-8 h-8 rounded-xl bg-white/5 text-zinc-400 hover:text-white flex items-center justify-center">
                 <i data-lucide="x" class="w-4 h-4"></i>
             </button>
             <div>
@@ -819,7 +809,7 @@
     <!-- ==================== TAKE INTERACTIVE QUIZ MODAL (STUDENT) ==================== -->
     <div id="take-quiz-modal" class="fixed inset-0 z-[70] hidden items-center justify-center p-4 bg-black/85 backdrop-blur-sm">
         <div class="glass-card rounded-3xl max-w-2xl w-full p-6 border border-white/10 relative max-h-[90vh] overflow-y-auto space-y-4">
-            <button onclick="closeTakeQuizModal()" class="absolute top-5 right-5 w-8 h-8 rounded-xl bg-white/5 text-zinc-400 hover:text-white flex items-center justify-center">
+            <button type="button" onclick="closeTakeQuizModal()" class="absolute top-5 right-5 w-8 h-8 rounded-xl bg-white/5 text-zinc-400 hover:text-white flex items-center justify-center">
                 <i data-lucide="x" class="w-4 h-4"></i>
             </button>
             <div id="take-quiz-header"></div>
@@ -827,10 +817,10 @@
         </div>
     </div>
 
-    <!-- ==================== AUTH MODAL ==================== -->
+    <!-- ==================== AUTH MODAL (SHOW/HIDE EYE + CONFIRM PASSWORD) ==================== -->
     <div id="auth-modal" class="fixed inset-0 z-[80] hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
         <div class="glass-card rounded-3xl max-w-md w-full p-6 border border-white/10 relative max-h-[90vh] overflow-y-auto space-y-5">
-            <button onclick="closeAuthModal()" class="absolute top-5 right-5 w-8 h-8 rounded-xl bg-white/5 text-zinc-400 hover:text-white flex items-center justify-center">
+            <button type="button" onclick="closeAuthModal()" class="absolute top-5 right-5 w-8 h-8 rounded-xl bg-white/5 text-zinc-400 hover:text-white flex items-center justify-center">
                 <i data-lucide="x" class="w-4 h-4"></i>
             </button>
 
@@ -852,7 +842,12 @@
                 </div>
                 <div>
                     <label class="block text-xs text-zinc-300 mb-1">Password</label>
-                    <input id="login-password" type="password" required placeholder="Enter password" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/10 text-sm text-white">
+                    <div class="relative">
+                        <input id="login-password" type="password" required placeholder="Enter password" class="w-full pr-10 px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/10 text-sm text-white">
+                        <button type="button" onclick="togglePasswordVisibility('login-password', 'eye-login')" title="Show / Hide Password" class="absolute inset-y-0 right-0 px-3 text-zinc-400 hover:text-amber-400 flex items-center">
+                            <i id="eye-login" data-lucide="eye" class="w-4 h-4"></i>
+                        </button>
+                    </div>
                 </div>
                 <div class="flex items-center justify-between text-xs">
                     <button type="button" onclick="closeAuthModal(); openForgotPasswordModal();" class="text-amber-400 hover:underline font-medium">
@@ -915,8 +910,24 @@
 
                 <div>
                     <label class="block text-xs text-zinc-300 mb-1">Create Password / كلمة المرور</label>
-                    <input id="signup-password" type="password" required minlength="6" placeholder="At least 6 characters" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/10 text-sm text-white">
+                    <div class="relative">
+                        <input id="signup-password" type="password" required minlength="6" placeholder="At least 6 characters" class="w-full pr-10 px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/10 text-sm text-white">
+                        <button type="button" onclick="togglePasswordVisibility('signup-password', 'eye-signup')" title="Show / Hide Password" class="absolute inset-y-0 right-0 px-3 text-zinc-400 hover:text-amber-400 flex items-center">
+                            <i id="eye-signup" data-lucide="eye" class="w-4 h-4"></i>
+                        </button>
+                    </div>
                 </div>
+
+                <div>
+                    <label class="block text-xs text-zinc-300 mb-1">Confirm Password / تأكيد كلمة المرور</label>
+                    <div class="relative">
+                        <input id="signup-confirm-password" type="password" required minlength="6" placeholder="Re-enter password" class="w-full pr-10 px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/10 text-sm text-white">
+                        <button type="button" onclick="togglePasswordVisibility('signup-confirm-password', 'eye-signup-confirm')" title="Show / Hide Confirm Password" class="absolute inset-y-0 right-0 px-3 text-zinc-400 hover:text-amber-400 flex items-center">
+                            <i id="eye-signup-confirm" data-lucide="eye" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+
                 <button type="submit" id="signup-submit-btn" class="w-full py-2.5 rounded-xl sidebar-pill-active text-sm font-semibold">
                     Request Student Account
                 </button>
@@ -927,13 +938,13 @@
     <!-- ==================== FORGOT PASSWORD MODAL ==================== -->
     <div id="forgot-modal" class="fixed inset-0 z-[80] hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
         <div class="glass-card rounded-3xl max-w-md w-full p-6 border border-white/10 relative max-h-[90vh] overflow-y-auto space-y-4">
-            <button onclick="closeForgotPasswordModal()" class="absolute top-5 right-5 w-8 h-8 rounded-xl bg-white/5 text-zinc-400 hover:text-white flex items-center justify-center">
+            <button type="button" onclick="closeForgotPasswordModal()" class="absolute top-5 right-5 w-8 h-8 rounded-xl bg-white/5 text-zinc-400 hover:text-white flex items-center justify-center">
                 <i data-lucide="x" class="w-4 h-4"></i>
             </button>
             <div>
                 <span class="text-[10px] font-mono uppercase tracking-widest text-amber-400">SENDER: thecoachigcse@gmail.com</span>
                 <h3 class="text-lg font-extrabold text-white mt-1">Forgot Password</h3>
-                <p class="text-xs text-zinc-400 mt-1">Enter your account email to dispatch a password reset code from <strong class="text-white">thecoachigcse@gmail.com</strong>.</p>
+                <p class="text-xs text-zinc-400 mt-1">Enter your account email to send a password reset code from <strong class="text-white">thecoachigcse@gmail.com</strong>.</p>
             </div>
 
             <form id="forgot-request-form" onsubmit="sendResetEmailFromCoach(event)" class="space-y-3">
@@ -941,7 +952,7 @@
                     <label class="block text-xs text-zinc-300 mb-1">Account Email</label>
                     <input id="reset-email-input" type="email" required placeholder="student@example.com" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/10 text-sm text-white">
                 </div>
-                <button type="submit" class="w-full py-2.5 rounded-xl bg-gold-gradient text-obsidian font-bold text-xs sm:text-sm">
+                <button id="btn-send-reset-email" type="submit" class="w-full py-2.5 rounded-xl bg-gold-gradient text-obsidian font-bold text-xs sm:text-sm">
                     Send Reset Email
                 </button>
             </form>
@@ -950,18 +961,23 @@
                 <div id="reset-email-preview" class="p-3 rounded-2xl bg-obsidian border border-amber-500/25 text-xs text-zinc-300 font-mono space-y-1"></div>
                 <form onsubmit="completePasswordReset(event)" class="space-y-2.5">
                     <input id="reset-token-input" type="text" required placeholder="Enter Reset Code" class="w-full px-3.5 py-2 rounded-xl bg-obsidian border border-white/10 text-sm text-white font-mono">
-                    <input id="reset-new-pass-input" type="password" required minlength="6" placeholder="New Password (min 6 chars)" class="w-full px-3.5 py-2 rounded-xl bg-obsidian border border-white/10 text-sm text-white">
+                    <div class="relative">
+                        <input id="reset-new-pass-input" type="password" required minlength="6" placeholder="New Password (min 6 chars)" class="w-full pr-10 px-3.5 py-2 rounded-xl bg-obsidian border border-white/10 text-sm text-white">
+                        <button type="button" onclick="togglePasswordVisibility('reset-new-pass-input', 'eye-reset-new')" title="Show / Hide Password" class="absolute inset-y-0 right-0 px-3 text-zinc-400 hover:text-amber-400 flex items-center">
+                            <i id="eye-reset-new" data-lucide="eye" class="w-4 h-4"></i>
+                        </button>
+                    </div>
                     <button type="submit" class="w-full py-2 rounded-xl sidebar-pill-active text-xs font-semibold">
                         Update Password Now
                     </button>
                 </form>
             </div>
 
-            <details class="pt-2 border-t border-white/10 text-xs">
+            <details id="gmail-relay-details" class="pt-2 border-t border-white/10 text-xs">
                 <summary class="cursor-pointer text-amber-300 font-semibold">Gmail Relay Settings (EmailJS / Webhook)</summary>
                 <div class="mt-2.5 space-y-2">
-                    <input id="cfg-emailjs-service" type="text" placeholder="EmailJS Service ID" class="w-full px-3 py-2 rounded-xl bg-obsidian border border-white/10 text-xs text-white font-mono">
-                    <input id="cfg-emailjs-template" type="text" placeholder="EmailJS Template ID" class="w-full px-3 py-2 rounded-xl bg-obsidian border border-white/10 text-xs text-white font-mono">
+                    <input id="cfg-emailjs-service" type="text" placeholder="EmailJS Service ID (e.g. service_xxxx)" class="w-full px-3 py-2 rounded-xl bg-obsidian border border-white/10 text-xs text-white font-mono">
+                    <input id="cfg-emailjs-template" type="text" placeholder="EmailJS Template ID (e.g. template_vbcrt2d)" class="w-full px-3 py-2 rounded-xl bg-obsidian border border-white/10 text-xs text-white font-mono">
                     <input id="cfg-emailjs-key" type="text" placeholder="EmailJS Public Key" class="w-full px-3 py-2 rounded-xl bg-obsidian border border-white/10 text-xs text-white font-mono">
                     <input id="cfg-relay-webhook" type="url" placeholder="Optional Backend Mailer Webhook URL" class="w-full px-3 py-2 rounded-xl bg-obsidian border border-white/10 text-xs text-white font-mono">
                     <button type="button" onclick="saveEmailGatewaySettings()" class="w-full py-2 rounded-xl bg-white/10 hover:bg-white/15 text-white font-semibold text-xs">
@@ -975,7 +991,7 @@
     <!-- ==================== REPORT AN ISSUE MODAL ==================== -->
     <div id="issue-modal" class="fixed inset-0 z-[70] hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
         <div class="glass-card rounded-3xl max-w-md w-full p-6 border border-white/10 relative space-y-4">
-            <button onclick="closeIssueModal()" class="absolute top-5 right-5 w-8 h-8 rounded-xl bg-white/5 text-zinc-400 hover:text-white flex items-center justify-center">
+            <button type="button" onclick="closeIssueModal()" class="absolute top-5 right-5 w-8 h-8 rounded-xl bg-white/5 text-zinc-400 hover:text-white flex items-center justify-center">
                 <i data-lucide="x" class="w-4 h-4"></i>
             </button>
             <div>
@@ -1060,7 +1076,7 @@
             pendingResets: {},
             settings: {
                 emailjsService: '',
-                emailjsTemplate: '',
+                emailjsTemplate: 'template_vbcrt2d',
                 emailjsKey: '',
                 relayWebhook: '',
                 teacherCode: COACH_ACCESS_CODE
@@ -1173,6 +1189,19 @@
                 window.syncToFirebaseRealtime(db);
             }
             renderAll();
+        }
+
+        // ==================== PASSWORD VISIBILITY TOGGLE ====================
+        function togglePasswordVisibility(inputId, iconId) {
+            const input = document.getElementById(inputId);
+            const icon = document.getElementById(iconId);
+            if (!input) return;
+            const makeVisible = input.type === 'password';
+            input.type = makeVisible ? 'text' : 'password';
+            if (icon) {
+                icon.setAttribute('data-lucide', makeVisible ? 'eye-off' : 'eye');
+                lucide.createIcons();
+            }
         }
 
         // ==================== ACCESS CONTROL HELPERS ====================
@@ -1834,6 +1863,7 @@
             const m = document.getElementById('auth-modal');
             m.classList.remove('hidden');
             m.classList.add('flex');
+            lucide.createIcons();
         }
 
         function closeAuthModal() {
@@ -1860,6 +1890,7 @@
                 tabLogin.className = 'py-2 rounded-lg text-xs font-semibold text-zinc-400 hover:text-white';
                 resetCoachSignupState();
             }
+            lucide.createIcons();
         }
 
         function resetCoachSignupState() {
@@ -1922,6 +1953,13 @@
             const name = document.getElementById('signup-name').value.trim();
             const email = document.getElementById('signup-email').value.trim().toLowerCase();
             const password = document.getElementById('signup-password').value;
+            const confirmPassword = document.getElementById('signup-confirm-password').value;
+
+            if (password !== confirmPassword) {
+                showToast('Passwords do not match! Please re-enter the same password.');
+                document.getElementById('signup-confirm-password').focus();
+                return;
+            }
 
             const coachInputVal = (document.getElementById('signup-coach-password')?.value || '').trim();
             const coachBoxOpen = !document.getElementById('coach-verify-box')?.classList.contains('hidden');
@@ -1954,6 +1992,7 @@
                 db.users.push(newCoach);
                 db.currentUser = { id: newCoach.id, name: newCoach.name, email: newCoach.email, role: 'coach', school, status: 'approved' };
                 resetCoachSignupState();
+                document.getElementById('auth-signup-form').reset();
                 saveData();
                 closeAuthModal();
                 showToast(`Coach account created for ${school}!`);
@@ -1977,6 +2016,7 @@
                 role: 'student', school: selectedSchool, status: 'pending'
             };
             resetCoachSignupState();
+            document.getElementById('auth-signup-form').reset();
             saveData();
             closeAuthModal();
             showToast(`Account requested for ${selectedSchool}! Waiting for Coach approval.`);
@@ -2045,16 +2085,17 @@
             showToast('Signed out.');
         }
 
-        // ==================== FORGOT PASSWORD ====================
+        // ==================== FORGOT PASSWORD (GUARANTEED CONFIRMATION + EMAILJS) ====================
         function openForgotPasswordModal() {
             const m = document.getElementById('forgot-modal');
             document.getElementById('reset-confirm-box').classList.add('hidden');
             document.getElementById('cfg-emailjs-service').value = db.settings.emailjsService || '';
-            document.getElementById('cfg-emailjs-template').value = db.settings.emailjsTemplate || '';
+            document.getElementById('cfg-emailjs-template').value = db.settings.emailjsTemplate || 'template_vbcrt2d';
             document.getElementById('cfg-emailjs-key').value = db.settings.emailjsKey || '';
             document.getElementById('cfg-relay-webhook').value = db.settings.relayWebhook || '';
             m.classList.remove('hidden');
             m.classList.add('flex');
+            lucide.createIcons();
         }
 
         function closeForgotPasswordModal() {
@@ -2064,7 +2105,7 @@
 
         function saveEmailGatewaySettings() {
             db.settings.emailjsService = document.getElementById('cfg-emailjs-service').value.trim();
-            db.settings.emailjsTemplate = document.getElementById('cfg-emailjs-template').value.trim();
+            db.settings.emailjsTemplate = document.getElementById('cfg-emailjs-template').value.trim() || 'template_vbcrt2d';
             db.settings.emailjsKey = document.getElementById('cfg-emailjs-key').value.trim();
             db.settings.relayWebhook = document.getElementById('cfg-relay-webhook').value.trim();
             saveData();
@@ -2072,48 +2113,96 @@
         }
 
         async function sendResetEmailFromCoach(e) {
-            e.preventDefault();
-            const email = document.getElementById('reset-email-input').value.trim().toLowerCase();
+            if (e && typeof e.preventDefault === 'function') e.preventDefault();
+
+            const emailInput = document.getElementById('reset-email-input');
+            const submitBtn = document.getElementById('btn-send-reset-email');
+            const confirmBox = document.getElementById('reset-confirm-box');
+            const previewBox = document.getElementById('reset-email-preview');
+
+            const email = (emailInput?.value || '').trim().toLowerCase();
+            if (!email) {
+                showToast('Please enter your email address first.');
+                return;
+            }
+
             const code = String(Math.floor(100000 + Math.random() * 900000));
             db.pendingResets[email] = { code, createdAt: new Date().toLocaleTimeString() };
-            saveData();
+
+            if (submitBtn) {
+                submitBtn.disabled = true;
+                submitBtn.textContent = 'Sending...';
+            }
 
             let sentToGmail = false;
-            let statusMsg = `Configure EmailJS or Backend Mailer Webhook below so the code is sent directly to ${email}'s Gmail inbox.`;
+            const tplId = db.settings?.emailjsTemplate || 'template_vbcrt2d';
+            let statusMsg = `Open "Gmail Relay Settings" below and add your EmailJS Service ID & Public Key (Template ID: ${tplId}) to send directly to Gmail.`;
 
-            if (db.settings.relayWebhook) {
-                try {
+            try {
+                if (db.settings?.relayWebhook) {
                     const res = await fetch(db.settings.relayWebhook, {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({ from_email: COACH_SENDER_EMAIL, to_email: email, reset_code: code, subject: 'THE COACH Password Reset Code' })
+                        body: JSON.stringify({
+                            from_email: COACH_SENDER_EMAIL,
+                            to_email: email,
+                            reset_code: code,
+                            subject: 'THE COACH Password Reset Code'
+                        })
                     });
-                    if (res.ok) { sentToGmail = true; statusMsg = `Reset code sent to ${email} via mail relay.`; }
-                } catch (_) { statusMsg = `Could not reach mail relay webhook.`; }
-            } else if (db.settings.emailjsService && db.settings.emailjsTemplate && db.settings.emailjsKey) {
-                try {
+                    if (res.ok) {
+                        sentToGmail = true;
+                        statusMsg = `Reset email sent to ${email} via mail relay.`;
+                    } else {
+                        statusMsg = `Mail relay returned status ${res.status}. Use the reset code below.`;
+                    }
+                } else if (db.settings?.emailjsService && tplId && db.settings?.emailjsKey) {
                     const res = await fetch('https://api.emailjs.com/api/v1.0/email/send', {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
                         body: JSON.stringify({
                             service_id: db.settings.emailjsService,
-                            template_id: db.settings.emailjsTemplate,
+                            template_id: tplId,
                             user_id: db.settings.emailjsKey,
-                            template_params: { from_email: COACH_SENDER_EMAIL, to_email: email, reset_code: code }
+                            template_params: {
+                                from_email: COACH_SENDER_EMAIL,
+                                to_email: email,
+                                reset_code: code,
+                                subject: 'THE COACH Password Reset Code'
+                            }
                         })
                     });
-                    if (res.ok) { sentToGmail = true; statusMsg = `Reset code sent to ${email} via EmailJS.`; }
-                } catch (_) { statusMsg = `EmailJS request failed.`; }
+                    const errText = !res.ok ? await res.text().catch(() => '') : '';
+                    if (res.ok) {
+                        sentToGmail = true;
+                        statusMsg = `Reset email sent to ${email}! Check your Gmail Inbox or Spam.`;
+                    } else {
+                        statusMsg = `EmailJS error (${res.status}): ${errText || 'Check Service ID, Template ID, and Public Key'}.`;
+                    }
+                }
+            } catch (err) {
+                statusMsg = `Mail service error: ${err?.message || 'Could not reach EmailJS'}.`;
+            } finally {
+                try { saveData(); } catch (_) {}
+                if (submitBtn) {
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = 'Send Reset Email';
+                }
             }
 
-            const confirmBox = document.getElementById('reset-confirm-box');
-            document.getElementById('reset-email-preview').innerHTML = `
-                <div><span class="text-zinc-400">From:</span> <span class="text-amber-300">${COACH_SENDER_EMAIL}</span></div>
-                <div><span class="text-zinc-400">Recipient:</span> <span class="text-white">${escapeHTML(email)}</span></div>
-                <div class="text-[11px] ${sentToGmail ? 'text-emerald-400' : 'text-amber-300'} pt-1">${escapeHTML(statusMsg)}</div>
-            `;
-            document.getElementById('reset-token-input').value = '';
-            confirmBox.classList.remove('hidden');
+            if (previewBox) {
+                previewBox.innerHTML = `
+                    <div><span class="text-zinc-400">From:</span> <span class="text-amber-300">${COACH_SENDER_EMAIL}</span></div>
+                    <div><span class="text-zinc-400">To:</span> <span class="text-white">${escapeHTML(email)}</span></div>
+                    ${!sentToGmail ? `<div><span class="text-zinc-400">Reset Code:</span> <span class="text-emerald-400 font-bold">${code}</span></div>` : ''}
+                    <div class="text-[11px] ${sentToGmail ? 'text-emerald-400' : 'text-amber-300'} pt-1">${escapeHTML(statusMsg)}</div>
+                `;
+            }
+
+            const tokenField = document.getElementById('reset-token-input');
+            if (tokenField) tokenField.value = '';
+            if (confirmBox) confirmBox.classList.remove('hidden');
+            showToast(sentToGmail ? `Reset email sent to ${email}!` : `Reset code ready: ${code}`);
         }
 
         function completePasswordReset(e) {
@@ -2215,10 +2304,10 @@
                 }
 
                 authHeader.innerHTML = `
-                    <button onclick="openProfileModal()" class="px-3 py-1.5 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] text-xs font-semibold text-zinc-200 flex items-center gap-1.5">
+                    <button type="button" onclick="openProfileModal()" class="px-3 py-1.5 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] text-xs font-semibold text-zinc-200 flex items-center gap-1.5">
                         <i data-lucide="user-cog" class="w-3.5 h-3.5 text-amber-400"></i> Profile
                     </button>
-                    <button onclick="logoutUser()" class="px-3 py-1.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] text-xs font-semibold text-zinc-200">
+                    <button type="button" onclick="logoutUser()" class="px-3 py-1.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] text-xs font-semibold text-zinc-200">
                         Sign Out
                     </button>
                 `;
@@ -2228,7 +2317,7 @@
                 dashHeading.textContent = 'Welcome to THE COACH Academy.';
                 schoolSwitcherWrap.classList.add('hidden');
                 authHeader.innerHTML = `
-                    <button onclick="openAuthModal('login')" class="px-3.5 py-1.5 rounded-xl bg-gold-gradient text-obsidian text-xs font-bold">
+                    <button type="button" onclick="openAuthModal('login')" class="px-3.5 py-1.5 rounded-xl bg-gold-gradient text-obsidian text-xs font-bold">
                         Sign In / Sign Up
                     </button>
                 `;
@@ -2450,7 +2539,7 @@
         // ==================== EMPTY STATE & DELETE HELPERS ====================
         function emptyStateHTML(icon, title, subtitle, modalType) {
             const addBtn = isTeacher() && modalType
-                ? `<button onclick="openCreateModal('${modalType}')" class="mt-4 px-4 py-2 rounded-xl bg-gold-gradient text-obsidian font-bold text-xs inline-flex items-center gap-1.5">
+                ? `<button type="button" onclick="openCreateModal('${modalType}')" class="mt-4 px-4 py-2 rounded-xl bg-gold-gradient text-obsidian font-bold text-xs inline-flex items-center gap-1.5">
                         <i data-lucide="plus" class="w-4 h-4"></i> Add Now
                    </button>`
                 : '';
@@ -2468,7 +2557,7 @@
 
         function deleteBtnHTML(collection, id) {
             if (!isTeacher()) return '';
-            return `<button onclick="deleteItem('${collection}', '${id}')" title="Delete" class="p-1.5 rounded-lg bg-rose-500/10 text-rose-400 hover:bg-rose-500/20 transition">
+            return `<button type="button" onclick="deleteItem('${collection}', '${id}')" title="Delete" class="p-1.5 rounded-lg bg-rose-500/10 text-rose-400 hover:bg-rose-500/20 transition">
                         <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
                     </button>`;
         }
@@ -2527,7 +2616,6 @@
             const pendingStudentsGlobal = allStudentsGlobal.filter(u => u.status === 'pending');
             const approvedStudentsGlobal = allStudentsGlobal.filter(u => u.status !== 'pending');
 
-            // Badges & Counters
             document.getElementById('badge-live').textContent = schoolLive.length;
             document.getElementById('badge-recordings').textContent = schoolRecordings.length;
             document.getElementById('badge-documents').textContent = schoolDocuments.length;
@@ -2545,7 +2633,6 @@
             document.getElementById('dash-count-exams').textContent = `${schoolExamResults.length} Records`;
             document.getElementById('dash-count-reports').textContent = `${schoolReports.length + schoolIssues.length + pendingStudentsGlobal.length} Items`;
 
-            // 0. Announcements Banner
             const annWrap = document.getElementById('announcement-banner-wrap');
             if (schoolAnnouncements.length > 0) {
                 const latest = schoolAnnouncements[0];
@@ -2571,7 +2658,6 @@
                 annWrap.innerHTML = '';
             }
 
-            // 1. Live Sessions
             const liveEl = document.getElementById('list-live');
             liveEl.innerHTML = schoolLive.length === 0
                 ? emptyStateHTML('radio', 'No Live Sessions Yet', `No live sessions scheduled for ${activeSchool}.`, 'live')
@@ -2592,7 +2678,6 @@
                     </div>
                 `).join('');
 
-            // 2. Recordings & Coach Exclusive Watch Analytics
             if (teacherMode) {
                 const pill = document.getElementById('watch-log-count-pill');
                 if (pill) pill.textContent = `${schoolWatchLogs.length} Student Views`;
@@ -2662,7 +2747,7 @@
                             <div class="flex items-center justify-between gap-2 mb-2">
                                 <span class="px-2.5 py-0.5 rounded-md text-[11px] font-mono bg-periwinkle/15 text-periwinkle">${escapeHTML(item.topic)}</span>
                                 <div class="flex items-center gap-1.5">
-                                    <button onclick="toggleRecordingWatched('${item.id}')" class="px-2 py-1 rounded-lg text-[10px] font-mono ${isWatched || myPct >= 100 ? 'bg-emerald-500/20 text-emerald-300' : 'bg-white/5 text-zinc-400 hover:text-white'}">
+                                    <button type="button" onclick="toggleRecordingWatched('${item.id}')" class="px-2 py-1 rounded-lg text-[10px] font-mono ${isWatched || myPct >= 100 ? 'bg-emerald-500/20 text-emerald-300' : 'bg-white/5 text-zinc-400 hover:text-white'}">
                                         ${isWatched || myPct >= 100 ? '✓ Watched (100%)' : (myPct > 0 ? `${myPct}% Watched` : 'Mark Watched')}
                                     </button>
                                     ${deleteBtnHTML('recordings', item.id)}
@@ -2671,13 +2756,12 @@
                             <h3 class="font-bold text-white text-base">${escapeHTML(item.title)}</h3>
                             <p class="text-xs text-zinc-400 mt-1">${escapeHTML(item.duration || 'Full Lecture')}</p>
                         </div>
-                        <button onclick="openRecordingPlayer('${item.id}')" class="w-full py-2.5 rounded-xl sidebar-pill-active text-xs flex items-center justify-center gap-2">
+                        <button type="button" onclick="openRecordingPlayer('${item.id}')" class="w-full py-2.5 rounded-xl sidebar-pill-active text-xs flex items-center justify-center gap-2">
                             <i data-lucide="play" class="w-3.5 h-3.5"></i> Watch Session
                         </button>
                     </div>`;
                 }).join('');
 
-            // 3. Documents & Sheets
             const docEl = document.getElementById('list-documents');
             docEl.innerHTML = schoolDocuments.length === 0
                 ? emptyStateHTML('file-spreadsheet', 'No Sheets or Documents', `No sheets uploaded for ${activeSchool}.`, 'document')
@@ -2697,7 +2781,6 @@
                     </div>
                 `).join('');
 
-            // 4. Homework
             const hwEl = document.getElementById('list-homework');
             hwEl.innerHTML = schoolHomework.length === 0
                 ? emptyStateHTML('book-check', 'No Homework Assigned', `No homework for ${activeSchool} yet.`, 'homework')
@@ -2752,7 +2835,7 @@
                                 Grade: ${escapeHTML(displayGrade)}
                             </span>
                             ${teacherMode ? `
-                                <button onclick="adjustHomeworkGrade('${escapeHTML(sub.id)}')" class="px-3 py-1.5 rounded-xl bg-gold-gradient text-obsidian text-xs font-bold">
+                                <button type="button" onclick="adjustHomeworkGrade('${escapeHTML(sub.id)}')" class="px-3 py-1.5 rounded-xl bg-gold-gradient text-obsidian text-xs font-bold">
                                     Grade / Feedback
                                 </button>
                             ` : ''}
@@ -2761,7 +2844,6 @@
                     </div>`;
                 }).join('');
 
-            // 5. Quizzes
             const quizEl = document.getElementById('list-quizzes');
             quizEl.innerHTML = schoolQuizzes.length === 0
                 ? emptyStateHTML('file-question', 'No Quizzes Created', `No quizzes available for ${activeSchool}.`, 'quiz')
@@ -2780,7 +2862,7 @@
                             <p class="text-xs text-zinc-400 mt-1">${escapeHTML(item.topic)}</p>
                         </div>
                         ${isInteractive
-                            ? `<button onclick="openTakeQuizModal('${escapeHTML(item.id)}')" class="w-full py-2.5 rounded-xl bg-gold-gradient text-obsidian font-bold text-xs flex items-center justify-center gap-2">
+                            ? `<button type="button" onclick="openTakeQuizModal('${escapeHTML(item.id)}')" class="w-full py-2.5 rounded-xl bg-gold-gradient text-obsidian font-bold text-xs flex items-center justify-center gap-2">
                                     <i data-lucide="play-circle" class="w-4 h-4"></i> Start Interactive Quiz
                                </button>`
                             : `<a href="${escapeHTML(item.url)}" target="_blank" rel="noopener" class="w-full py-2.5 rounded-xl sidebar-pill-active text-xs flex items-center justify-center gap-2">
@@ -2790,7 +2872,6 @@
                     </div>`;
                 }).join('');
 
-            // 6. Exams
             const examEl = document.getElementById('list-exams');
             examEl.innerHTML = schoolExams.length === 0
                 ? emptyStateHTML('files', 'No Exams Scheduled', `No exams scheduled for ${activeSchool}.`, 'exam')
@@ -2842,7 +2923,6 @@
                     </table>
                    </div>`;
 
-            // 7. Performance
             const perfEl = document.getElementById('list-performance');
             perfEl.innerHTML = schoolPerformance.length === 0
                 ? `<div class="text-center py-8 text-xs text-zinc-500">No performance records logged yet.</div>`
@@ -2873,7 +2953,6 @@
                     </table>
                    </div>`;
 
-            // 8. Leaderboard
             const lbEl = document.getElementById('list-leaderboard');
             const sortedLB = [...schoolLeaderboard].sort((a, b) => Number(b.points) - Number(a.points));
             lbEl.innerHTML = sortedLB.length === 0
@@ -2895,7 +2974,6 @@
                     `).join('')}
                    </div>`;
 
-            // 9. Session Log
             const sesEl = document.getElementById('list-session');
             sesEl.innerHTML = schoolSession.length === 0
                 ? emptyStateHTML('book-open', 'No Sessions Logged', `No sessions logged for ${activeSchool}.`, 'session')
@@ -2910,7 +2988,6 @@
                     </div>
                 `).join('');
 
-            // 10. STUDENTS & SCHOOLS MANAGEMENT (COACH ONLY)
             const searchQ = (document.getElementById('students-search-input')?.value || '').trim().toLowerCase();
             const matchesSearch = (st) => !searchQ || (st.name || '').toLowerCase().includes(searchQ) || (st.school || '').toLowerCase().includes(searchQ) || (st.email || '').toLowerCase().includes(searchQ);
 
@@ -2938,10 +3015,10 @@
                                 <div class="text-xs text-zinc-400 font-mono">${escapeHTML(st.email)}</div>
                             </div>
                             <div class="flex items-center gap-2 shrink-0">
-                                <button onclick="approveStudentAccount('${escapeHTML(st.id)}')" class="px-3.5 py-1.5 rounded-xl bg-emerald-500 text-obsidian text-xs font-bold">
+                                <button type="button" onclick="approveStudentAccount('${escapeHTML(st.id)}')" class="px-3.5 py-1.5 rounded-xl bg-emerald-500 text-obsidian text-xs font-bold">
                                     Approve
                                 </button>
-                                <button onclick="rejectStudentAccount('${escapeHTML(st.id)}')" class="px-3.5 py-1.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 text-xs font-semibold">
+                                <button type="button" onclick="rejectStudentAccount('${escapeHTML(st.id)}')" class="px-3.5 py-1.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 text-xs font-semibold">
                                     Decline & Remove
                                 </button>
                             </div>
@@ -2961,12 +3038,13 @@
                                     <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-periwinkle/15 text-periwinkle border border-periwinkle/30">
                                         🏫 ${escapeHTML(st.school || 'No School')}
                                     </span>
-                                    <span class="px-2 py-0.5 rounded-full text-[10px] font-mono bg-emerald-500/15 text-emerald-400">Approved</span>
+                                    <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono bg-emerald-500/15 text-emerald-400">Approved</span>
                                 </div>
                                 <div class="text-xs text-zinc-400 font-mono">${escapeHTML(st.email)}</div>
                             </div>
                             <div class="flex flex-wrap items-center gap-2 shrink-0">
                                 <button
+                                    type="button"
                                     data-name="${encodeURIComponent(st.name || '')}"
                                     data-email="${encodeURIComponent(st.email || '')}"
                                     data-school="${encodeURIComponent(st.school || '')}"
@@ -2974,7 +3052,7 @@
                                     class="px-3.5 py-2 rounded-xl bg-gold-gradient text-obsidian text-xs font-bold flex items-center gap-1.5 shadow-md shadow-amber-500/15">
                                     <i data-lucide="file-text" class="w-3.5 h-3.5"></i> Export Parent PDF
                                 </button>
-                                <button onclick="removeStudentById('${escapeHTML(st.id)}')" class="px-3 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 text-xs font-semibold flex items-center gap-1">
+                                <button type="button" onclick="removeStudentById('${escapeHTML(st.id)}')" class="px-3 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 text-xs font-semibold flex items-center gap-1">
                                     <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Remove
                                 </button>
                             </div>
@@ -2995,6 +3073,7 @@
                                 <div class="text-[11px] font-mono text-zinc-400">${count} Student(s)</div>
                             </div>
                             <button
+                                type="button"
                                 data-school="${encodeURIComponent(sch)}"
                                 onclick="removeSchoolFromButton(this)"
                                 title="Delete School"
@@ -3005,7 +3084,6 @@
                     }).join('');
             }
 
-            // 11. Approvals, Issues & Reports
             const issuesEl = document.getElementById('list-issues');
             const approvalCardsHTML = teacherMode ? pendingStudentsGlobal.map(st => `
                 <div class="p-4 rounded-2xl bg-obsidian border border-amber-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -3015,8 +3093,8 @@
                         <div class="text-xs text-zinc-400">${escapeHTML(st.email)}</div>
                     </div>
                     <div class="flex items-center gap-2 shrink-0">
-                        <button onclick="approveStudentAccount('${escapeHTML(st.id)}')" class="px-3 py-1.5 rounded-xl bg-emerald-500 text-obsidian text-xs font-bold">Approve</button>
-                        <button onclick="rejectStudentAccount('${escapeHTML(st.id)}')" class="px-3 py-1.5 rounded-xl bg-rose-500/15 text-rose-300 text-xs font-semibold">Decline</button>
+                        <button type="button" onclick="approveStudentAccount('${escapeHTML(st.id)}')" class="px-3 py-1.5 rounded-xl bg-emerald-500 text-obsidian text-xs font-bold">Approve</button>
+                        <button type="button" onclick="rejectStudentAccount('${escapeHTML(st.id)}')" class="px-3 py-1.5 rounded-xl bg-rose-500/15 text-rose-300 text-xs font-semibold">Decline</button>
                     </div>
                 </div>
             `).join('') : '';
@@ -3036,7 +3114,7 @@
                             ${escapeHTML(iss.status)}
                         </span>
                         ${teacherMode ? `
-                            <button onclick="toggleIssueStatus('${escapeHTML(iss.id)}')" class="px-3 py-1.5 rounded-xl bg-white/[0.08] hover:bg-white/[0.14] text-xs font-semibold text-white">
+                            <button type="button" onclick="toggleIssueStatus('${escapeHTML(iss.id)}')" class="px-3 py-1.5 rounded-xl bg-white/[0.08] hover:bg-white/[0.14] text-xs font-semibold text-white">
                                 ${iss.status === 'Resolved' ? 'Reopen' : 'Resolve'}
                             </button>
                         ` : ''}
@@ -3057,6 +3135,7 @@
                             <div class="flex items-center gap-1.5">
                                 ${teacherMode ? `
                                     <button
+                                        type="button"
                                         data-name="${encodeURIComponent(item.student || '')}"
                                         data-email=""
                                         data-school="${encodeURIComponent(activeSchool)}"
@@ -3383,8 +3462,8 @@
                     <input id="adj-grade-input" type="text" value="${escapeHTML(sub.adjustedGrade || '')}" placeholder="e.g., 19 / 20" class="w-full px-3.5 py-2 rounded-xl bg-obsidian border border-white/10 text-sm text-white font-mono">
                     <input id="adj-note-input" type="text" value="${escapeHTML(sub.teacherFeedback || '')}" placeholder="Coach feedback / note" class="w-full px-3.5 py-2 rounded-xl bg-obsidian border border-white/10 text-sm text-white">
                     <div class="flex gap-2">
-                        <button id="adj-cancel" class="flex-1 py-2 rounded-xl bg-white/5 text-xs text-zinc-300">Cancel</button>
-                        <button id="adj-save" class="flex-1 py-2 rounded-xl bg-gold-gradient text-obsidian text-xs font-bold">Save Grade</button>
+                        <button type="button" id="adj-cancel" class="flex-1 py-2 rounded-xl bg-white/5 text-xs text-zinc-300">Cancel</button>
+                        <button type="button" id="adj-save" class="flex-1 py-2 rounded-xl bg-gold-gradient text-obsidian text-xs font-bold">Save Grade</button>
                     </div>
                 </div>
             `;
@@ -3490,7 +3569,7 @@
             el.className = 'pointer-events-auto px-4 py-2.5 rounded-xl bg-sidebar border border-amber-500/40 text-xs font-medium text-white shadow-xl flex items-center gap-2';
             el.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-400"></span><span>${escapeHTML(msg)}</span>`;
             container.appendChild(el);
-            setTimeout(() => el.remove(), 3200);
+            setTimeout(() => el.remove(), 3500);
         }
 
         window.onload = function () {
